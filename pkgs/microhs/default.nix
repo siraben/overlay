@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation rec {
   pname = "microhs";
-  version = "0.16.9.0";
+  version = "0.17.0.0";
 
   src = fetchFromGitHub {
     owner = "augustss";
     repo = "MicroHs";
     tag = "v${version}";
-    hash = "sha256-aHimkMCMXz1Soomsy4UyOm/wDVvSuoeqGrBrFszdWUU=";
+    hash = "sha256-b5cmdXiNM/FczC+n/s4wytqrP7igMO5XAh0kNkcpQJ8=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
