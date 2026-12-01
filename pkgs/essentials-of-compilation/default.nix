@@ -7,13 +7,14 @@
 
 stdenv.mkDerivation rec {
   pname = "essentials-of-compilation";
-  version = "2025-05-22";
+  version = "2026-12-01";
+  rev = "64fa46016986cf83b5b04f8b338225630e3cd866";
 
   src = fetchFromGitHub {
     owner = "IUCompilerCourse";
     repo = "essentials-of-compilation";
-    rev = "abb2d88b9bc2792b6bc060f1503fe30d9f866018";
-    sha256 = "sha256-/fYpKdUF1eO4437rNtTEIuIUHFrnbEx5D3EHAviWta0=";
+    inherit rev;
+    hash = "sha256-R85H3ey1hSZo1zLb4/LZQHhjFZrxqOTNrYndhTgrYK8=";
   };
 
   nativeBuildInputs = [ texlive.combined.scheme-full ];
@@ -33,7 +34,7 @@ stdenv.mkDerivation rec {
     license = {
       shortName = "CC-BY-NC-ND";
       fullName = "Creative Commons Attribution-NonCommercial-NoDerivatives";
-      url = "https://github.com/IUCompilerCourse/essentials-of-compilation/blob/abb2d88b9bc2792b6bc060f1503fe30d9f866018/book.tex#L139-L142";
+      url = "https://github.com/IUCompilerCourse/essentials-of-compilation/blob/${rev}/book.tex#L139-L142";
       free = false;
       redistributable = false;
     };
