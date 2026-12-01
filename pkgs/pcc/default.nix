@@ -13,13 +13,13 @@ let
   pccLibs = callPackage ./libs.nix { };
   unwrapped = stdenv.mkDerivation {
     pname = "pcc";
-    version = "1.2.0.DEVEL-unstable-2026-10-23";
+    version = "1.2.0.DEVEL-unstable-2026-11-23";
 
     src = fetchFromGitHub {
       owner = "PortableCC";
       repo = "pcc";
-      rev = "8b92dab2899f1ba0b99e9e541e6be6c13b2a95bf";
-      hash = "sha256-kqYe6HkQ74ukhGkkB/NjhlLKI/6/+aCP1dR6w7S/tFQ=";
+      rev = "5793c3e8f6b28da38bc25f057796d7c2b983f93f";
+      hash = "sha256-BviFZgDGkafGxySYEVYTYe7k7UZTz5lYObfnYqhjxpQ=";
     };
 
     nativeBuildInputs = [
