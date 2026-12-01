@@ -15,7 +15,7 @@ let
   # Hermes Agent ships a tested uv2nix package with its own locked dependency
   # graph. Reuse that package so the exact Python and Node dependency pins from
   # the upstream release are preserved.
-  hermesAgentFlake = builtins.getFlake "github:NousResearch/hermes-agent/3b421578588243f920886e6fe79a6faa87ea026e";
+  hermesAgentFlake = builtins.getFlake "github:NousResearch/hermes-agent/a428f5344f777ccafe389c79d5b09384abef1437";
 
   # Lazy-fetch opam-nix and its data inputs so they don't appear as flake
   # inputs of this overlay (and therefore don't propagate into consumers'
@@ -117,7 +117,7 @@ in
   gambas3 = callPackage ./pkgs/gambas3 { };
   git2graph = callPackage ./pkgs/git2graph { };
   hermes-agent = hermesAgentFlake.packages.${prev.stdenv.hostPlatform.system}.default.override {
-    version = "0.23.1";
+    version = "0.23.5";
   };
   infer = callPackage ./pkgs/infer { inherit opamNix; };
   jonesforth = callPackage ./pkgs/jonesforth { };
