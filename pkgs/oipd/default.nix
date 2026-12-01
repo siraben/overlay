@@ -6,6 +6,28 @@
 }:
 
 let
+  # OIPD still requires Plotly 5; nixpkgs ships Plotly 6.
+  plotly_5 = python3Packages.buildPythonPackage rec {
+    pname = "plotly";
+    version = "5.24.1";
+    format = "wheel";
+
+    src = fetchPypi {
+      inherit pname version format;
+      dist = "py3";
+      python = "py3";
+      hash = "sha256-9nBzoeY36w3D5GMk2dUeL+dulyfIkt3mTd8eG1HykIk=";
+    };
+
+    dependencies = with python3Packages; [
+      packaging
+      tenacity
+    ];
+
+    pythonImportsCheck = [ "plotly" ];
+    inherit (python3Packages.plotly) meta;
+  };
+
   matplotlib-label-lines = python3Packages.buildPythonPackage rec {
     pname = "matplotlib-label-lines";
     version = "0.7.0";
@@ -37,14 +59,14 @@ let
 in
 python3Packages.buildPythonPackage rec {
   pname = "oipd";
-  version = "1.0.2";
+  version = "2.0.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Open-Lemma";
     repo = "options-implied-probability";
-    rev = "v${version}";
-    hash = "sha256-Q4xqZp2Dj04SHvTt42KPAdMh2pR4nY/HL3vJvJ8yJ6w=";
+    tag = "v${version}";
+    hash = "sha256-DoyeLF8EesPpx3QLbfYrkN2Q866Ev5CDhY59gRCx03A=";
   };
 
   patches = [ ./pandas-string-dtype.patch ];
@@ -56,6 +78,7 @@ python3Packages.buildPythonPackage rec {
     matplotlib-label-lines
     numpy
     pandas
+    plotly_5
     scipy
     traitlets
     yfinance
