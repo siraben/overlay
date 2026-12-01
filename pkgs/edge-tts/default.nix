@@ -6,14 +6,14 @@
 
 python3Packages.buildPythonPackage rec {
   pname = "edge-tts";
-  version = "7.3.1";
+  version = "7.4.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "rany2";
     repo = "edge-tts";
-    rev = version;
-    hash = "sha256-1Ji1IqOC3iB36N00Ud6LRXyAwRbUrm5iFd1MyCxkbVc=";
+    tag = version;
+    hash = "sha256-YHxArxdYUXijR5PTrv/KofOzBs4hQ0mw82xjlT5UJd8=";
   };
 
   build-system = with python3Packages; [
@@ -35,7 +35,10 @@ python3Packages.buildPythonPackage rec {
   meta = {
     description = "Use Microsoft Edge's online text-to-speech service from Python";
     homepage = "https://github.com/rany2/edge-tts";
-    license = lib.licenses.lgpl3Only;
+    license = with lib.licenses; [
+      lgpl3Only
+      mit
+    ];
     maintainers = with lib.maintainers; [ ];
     mainProgram = "edge-tts";
   };
