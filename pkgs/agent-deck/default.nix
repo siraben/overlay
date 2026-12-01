@@ -9,28 +9,27 @@
 
 buildGoModule rec {
   pname = "agent-deck";
-  version = "1.9.73";
+  version = "1.16.42";
 
   src = fetchFromGitHub {
     owner = "asheshgoplani";
     repo = "agent-deck";
-    rev = "v${version}";
-    hash = "sha256-4LbeRiaFIn4Nx/VtDvhJAaeA7YB6i2VX8wZhJ75qw5k=";
+    tag = "v${version}";
+    hash = "sha256-PIdLmf8ZfhbEWxW09AjSvviynpJ4zOIkLk4RyF9mmQo=";
   };
 
-  patches = [
-    ./agent-deck-preserve-collapsed-groups.patch
-    ./agent-deck-remove-csiureader.patch
-  ];
-
-  vendorHash = "sha256-teB9HxMGOe5YGW0RGxVOhkDPyczCDdjATRV9Mn9ixDU=";
+  vendorHash = "sha256-Y8/un4ndDtfy95AQrZnANVTzrI03pmAlemCv2iEVoV0=";
 
   subPackages = [ "cmd/agent-deck" ];
 
   nativeBuildInputs = [ makeWrapper ];
 
-  # Tests fail in sandbox (group reorder tests affected by patches)
-  doCheck = false;
+  # Cover the folding and terminal-input paths previously patched downstream.
+  checkPhase = ''
+    runHook preCheck
+    go test ./internal/ui -run '^(TestParentFold|TestRemoteCollapse|TestTUIInput)'
+    runHook postCheck
+  '';
 
   postInstall = ''
     wrapProgram $out/bin/agent-deck \
