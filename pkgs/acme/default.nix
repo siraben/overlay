@@ -4,14 +4,14 @@
   fetchsvn,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation {
   pname = "acme";
-  version = "unstable-2021-02-14";
+  version = "0.97-unstable-2026-11-24";
 
   src = fetchsvn {
     url = "https://svn.code.sf.net/p/acme-crossass/code-0/trunk";
-    rev = "r319";
-    sha256 = "sha256-VifIQ+UEVMKJ+cNS+Xxusazinr5Cgu1lmGuhqj/5Mpk=";
+    rev = 517;
+    hash = "sha256-iqdmeo96fACsKIPRzOu+tfTwwEjfH9MJD81R5c7pWhI=";
   };
 
   enableParallelBuilding = true;
