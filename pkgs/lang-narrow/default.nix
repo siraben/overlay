@@ -5,15 +5,15 @@
   menhir,
 }:
 
-buildDunePackage rec {
+buildDunePackage {
   pname = "lang_narrow";
-  version = "unstable-2021-01-03";
+  version = "0-unstable-2022-05-31";
 
   src = fetchFromGitHub {
     owner = "ayazhafiz";
     repo = "lang_narrow";
-    rev = "471c5787785fe733caeeab18f16431cf7fcb70cc";
-    sha256 = "1afd93cd6yj7yzhn0rd5rf0mz04h3f16hpgylwbjp3brjga4vprf";
+    rev = "e0c68cba3444eb7b105fee5ca900c682c57d84c1";
+    hash = "sha256-aI1J9jEAP0rBtre2J6gzTMXXW/Eq5Qk62F/GuxyO1C0=";
   };
 
   outputs = [ "out" ];
