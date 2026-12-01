@@ -10,13 +10,13 @@
 let
   spasm-ng = stdenv.mkDerivation {
     pname = "spasm-ng";
-    version = "unstable-2020-08-03";
+    version = "0-unstable-2022-07-03";
 
     src = fetchFromGitHub {
       owner = "alberthdev";
       repo = "spasm-ng";
-      rev = "221898beff2442f459b80ab89c8e1035db97868e";
-      hash = "sha256-Uu7KIqQyoCTZyfdeL7DNwWz5QoRk6k4WASZHJ27tV3c=";
+      rev = "5f0786d38f064835be674d4b7df42969967bb73c";
+      hash = "sha256-j7Z3oI+J0wZF4EG5OMMjuDe2o69KKGuJvfyHNPTLrXM=";
     };
 
     buildInputs = [
