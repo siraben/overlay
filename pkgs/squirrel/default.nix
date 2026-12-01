@@ -5,21 +5,21 @@
   cmake,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation {
   pname = "squirrel";
-  version = "3.2";
+  version = "3.2-unstable-2026-02-28";
 
   src = fetchFromGitHub {
     owner = "albertodemichelis";
     repo = "squirrel";
-    rev = "v${version}";
-    sha256 = "sha256-vzAF0ooYoghw0yKKoS0Q6RnPPMhmP+05RoutVSZIGwk=";
+    rev = "f9267f2f2a9afa1face89d8ea078c686331e30d1";
+    hash = "sha256-cElXmwSR238kOc0si/jVk6bi7ajVyf0vD+yfXr1AYrs=";
   };
 
   nativeBuildInputs = [ cmake ];
 
   cmakeFlags = [
-    "-DDISABLE_STATIC=ON"
+    (lib.cmakeBool "DISABLE_STATIC" true)
     (lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.5")
   ];
 
