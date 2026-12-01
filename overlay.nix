@@ -143,6 +143,7 @@ in
   relay-outer = callPackage ./pkgs/relayouter { };
   rmrl = callPackage ./pkgs/rmrl { };
   rmview = prev.libsForQt5.callPackage ./pkgs/rmview { };
+  roc = callPackage ./pkgs/roc { };
   runpodctl = callPackage ./pkgs/runpodctl { };
   simple-vm = callPackage ./pkgs/simple-vm { };
   squirrel = callPackage ./pkgs/squirrel { };
