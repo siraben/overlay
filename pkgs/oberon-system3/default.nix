@@ -11,8 +11,8 @@ let
   op2-src = fetchFromGitHub {
     owner = "rochus-keller";
     repo = "op2";
-    rev = "2aa7cafcdfce2c1e6a1259581b44971aa306f853";
-    hash = "sha256-OYdUOb7E+wqfGjXegAgyyPFEHljf4vpAiKHKnSWgvDs=";
+    rev = "1d7f4ad88596791435d093139556779538eb4a43";
+    hash = "sha256-haW62YvqVms3RdEnrMznLQ61oVhKA/VdObmOzoyxJVs=";
   };
 
   activeoberon-src = fetchFromGitHub {
@@ -24,7 +24,7 @@ let
 
   toolchain = stdenv.mkDerivation {
     pname = "oberon-toolchain";
-    version = "2026-07-23";
+    version = "0-unstable-2026-11-02";
 
     dontUnpack = true;
 
