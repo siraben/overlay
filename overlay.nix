@@ -119,7 +119,12 @@ in
   hermes-agent = hermesAgentFlake.packages.${prev.stdenv.hostPlatform.system}.default.override {
     version = "0.23.5";
   };
-  infer = callPackage ./pkgs/infer { inherit opamNix; };
+  infer =
+    # Nixpkgs now packages Infer 1.3.0 from source, but marks it broken on Darwin.
+    if prev.stdenv.hostPlatform.isLinux && prev.lib.versionAtLeast prev.infer.version "1.3.0" then
+      prev.infer.override { withErlang = false; }
+    else
+      callPackage ./pkgs/infer { inherit opamNix; };
   jonesforth = callPackage ./pkgs/jonesforth { };
   llmfit = callPackage ./pkgs/llmfit { };
   kickthemout = prev.python3Packages.callPackage ./pkgs/kickthemout { };
