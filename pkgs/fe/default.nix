@@ -14,13 +14,13 @@
 
 rustPlatform.buildRustPackage rec {
   pname = "fe";
-  version = "26.6.0";
+  version = "26.7.0";
 
   src = fetchFromGitHub {
     owner = "argotorg";
     repo = "fe";
-    rev = "v${version}";
-    hash = "sha256-hkaGffpt3k0GlnKVNos5n5V9GhohpRRsWbOvin+yf0k=";
+    tag = "v${version}";
+    hash = "sha256-b4/aGU3mEY6AlW3UPuuZuuYd9KgYx8yEM6e+5fhaqjM=";
   };
 
   nativeBuildInputs = [
@@ -34,7 +34,7 @@ rustPlatform.buildRustPackage rec {
     openssl
   ];
 
-  cargoHash = "sha256-42d1DNH2qo6P5A0XJHhGsABSmuJl2GON0HRs6nrbvug=";
+  cargoHash = "sha256-r1bJ8+CzRe9hivfwQnpVHtPwlQZmhpVmFfZ4kCCMm5E=";
 
   doCheck = false;
 
