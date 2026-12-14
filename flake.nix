@@ -10,8 +10,7 @@
   };
 
   outputs =
-    inputs@{
-      self,
+    {
       nixpkgs,
       utils,
       ...

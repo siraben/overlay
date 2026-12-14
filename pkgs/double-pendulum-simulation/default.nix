@@ -4,7 +4,6 @@
   fetchFromGitHub,
   base,
   gloss,
-  stdenv,
   vector-space,
 }:
 

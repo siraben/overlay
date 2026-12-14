@@ -4,7 +4,6 @@
   fetchFromGitHub,
   fetchzip,
   rustPlatform,
-  pkg-config,
   makeWrapper,
   autoPatchelfHook,
   alsa-lib,

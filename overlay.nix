@@ -9,8 +9,7 @@
 final: prev:
 
 let
-  callPackage = prev.callPackage;
-  darwin = prev.darwin;
+  inherit (prev) callPackage;
 
   # Hermes Agent ships a tested uv2nix package with its own locked dependency
   # graph. Reuse that package so the exact Python and Node dependency pins from
@@ -98,17 +97,16 @@ in
   c4 = callPackage ./pkgs/c4 { };
   c64-non-sense = callPackage ./pkgs/c64-non-sense { };
   polyml-cakeml = callPackage ./pkgs/cakeml/polyml.nix { };
-  hol4-cakeml = callPackage ./pkgs/cakeml/hol4.nix { polyml-cakeml = final.polyml-cakeml; };
+  hol4-cakeml = callPackage ./pkgs/cakeml/hol4.nix { inherit (final) polyml-cakeml; };
   cakeml = callPackage ./pkgs/cakeml {
-    polyml-cakeml = final.polyml-cakeml;
-    hol4-cakeml = final.hol4-cakeml;
+    inherit (final) polyml-cakeml hol4-cakeml;
   };
   cistercian = callPackage ./pkgs/cistercian { };
   collapseos = callPackage ./pkgs/collapseos { };
   collapseos-ti84 = callPackage ./pkgs/collapseos-ti84 { };
   crchack = callPackage ./pkgs/crchack { };
   double-pendulum-simulation = prev.haskellPackages.callPackage ./pkgs/double-pendulum-simulation { };
-  edge-tts = prev.python3Packages.edge-tts;
+  inherit (prev.python3Packages) edge-tts;
   essentials-of-compilation = callPackage ./pkgs/essentials-of-compilation { };
   fe = callPackage ./pkgs/fe { };
   femtolisp = callPackage ./pkgs/femtolisp { };
@@ -187,12 +185,12 @@ in
   ts_sms = callPackage ./pkgs/ts_sms { };
   ts_sms-cuda = callPackage ./pkgs/ts_sms {
     cudaSupport = true;
-    cudaPackages = prev.cudaPackages;
+    inherit (prev) cudaPackages;
   };
   ts_zip = callPackage ./pkgs/ts_zip { };
   ts_zip-cuda = callPackage ./pkgs/ts_zip {
     cudaSupport = true;
-    cudaPackages = prev.cudaPackages;
+    inherit (prev) cudaPackages;
   };
   treeos = callPackage ./pkgs/treeos { };
   tmux-rs = callPackage ./pkgs/tmux-rs { };
