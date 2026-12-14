@@ -26,12 +26,12 @@ stdenv.mkDerivation {
     zlib
   ];
 
-  NIX_CFLAGS_COMPILE = "-Wno-implicit-function-declaration -Wno-incompatible-pointer-types -fcommon -Wno-implicit-int";
+  env.NIX_CFLAGS_COMPILE = "-Wno-implicit-function-declaration -Wno-incompatible-pointer-types -fcommon -Wno-implicit-int";
 
-  postPatch = lib.optionalString stdenv.isDarwin ''
-    substituteInPlace EMULib/Rules.gcc --replace SndUnix.o SndSDL.o
-    substituteInPlace EMULib/Unix/SndSDL.c --replace '#include "SDL.h"' '#include <SDL/SDL.h>'
-    substituteInPlace EMULib/Rules.Unix --replace '-I/usr/X11R6/include' '-I${libx11.dev} -lSDL -lX11 -lXext'
+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+    substituteInPlace EMULib/Rules.gcc --replace-fail SndUnix.o SndSDL.o
+    substituteInPlace EMULib/Unix/SndSDL.c --replace-fail '#include "SDL.h"' '#include <SDL/SDL.h>'
+    substituteInPlace EMULib/Rules.Unix --replace-fail '-I/usr/X11R6/include' '-I${libx11.dev} -lSDL -lX11 -lXext'
   '';
 
   makeFlags = [
