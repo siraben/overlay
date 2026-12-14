@@ -26,7 +26,7 @@ stdenv.mkDerivation {
   ];
 
   meta = {
-    description = "A pre-emptive multitasking POSIX Forth";
+    description = "POSIX Forth implementation with preemptive multitasking";
     homepage = "https://github.com/tabemann/attoforth";
     license = lib.licenses.bsd3;
     maintainers = with lib.maintainers; [ siraben ];

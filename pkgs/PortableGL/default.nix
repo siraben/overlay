@@ -58,7 +58,7 @@ stdenv.mkDerivation rec {
   '';
 
   meta = {
-    description = "An implementation of OpenGL 3.x-ish in clean C";
+    description = "Software implementation of OpenGL 3.x in C";
     homepage = "https://github.com/rswinkle/PortableGL";
     license = with lib.licenses; [
       mit

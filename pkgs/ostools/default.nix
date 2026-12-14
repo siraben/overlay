@@ -28,7 +28,7 @@ stdenv.mkDerivation {
   '';
 
   meta = {
-    description = "Useful programs for creating apps and OSes for the TI 83+/84+/73";
+    description = "Tools for creating applications and operating systems for TI graphing calculators";
     longDescription = ''
       Three programs that are useful for creating both Apps and OSes
       for the TI 83+/84+/73: multihex, a program to add page headers

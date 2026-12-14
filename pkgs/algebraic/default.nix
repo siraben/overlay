@@ -30,7 +30,7 @@ python3Packages.buildPythonApplication {
   '';
 
   meta = {
-    description = "Compute algebraic numbers in the complex plane and draw a nice picture";
+    description = "Plot algebraic numbers in the complex plane";
     homepage = "https://gist.github.com/andrejbauer/884ef9697384097491834a48d39f3e62";
     maintainers = with lib.maintainers; [ siraben ];
     platforms = lib.platforms.unix;

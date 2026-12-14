@@ -85,7 +85,7 @@ let
       cp -r docs $out/share/carp/
     '';
 
-    description = "A statically typed lisp, without a GC, for real-time applications";
+    description = "Statically typed Lisp without garbage collection for real-time applications";
     homepage = "https://github.com/carp-lang/Carp";
     license = lib.licenses.asl20;
     mainProgram = "carp";
@@ -122,7 +122,7 @@ stdenv.mkDerivation {
   '';
 
   meta = {
-    description = "A statically typed lisp, without a GC, for real-time applications";
+    description = "Statically typed Lisp without garbage collection for real-time applications";
     homepage = "https://github.com/carp-lang/Carp";
     license = lib.licenses.asl20;
     mainProgram = "carp";

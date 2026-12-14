@@ -148,7 +148,7 @@ stdenv.mkDerivation rec {
     '';
     homepage = "https://gambas.sourceforge.net/";
     license = lib.licenses.gpl2Plus;
-    maintainers = with lib.maintainers; [ ];
+    maintainers = [ ];
     platforms = lib.platforms.linux;
     mainProgram = "gambas3";
   };

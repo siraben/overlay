@@ -38,7 +38,7 @@ rustPlatform.buildRustPackage rec {
   ];
 
   meta = {
-    description = "A Rust port of tmux";
+    description = "Rust port of tmux";
     homepage = "https://github.com/richardscollin/tmux-rs";
     license = lib.licenses.isc;
     maintainers = with lib.maintainers; [ siraben ];

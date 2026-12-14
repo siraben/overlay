@@ -64,7 +64,7 @@ stdenv.mkDerivation {
   '';
 
   meta = {
-    description = "A Forth implementation for the TI-84+ calculator";
+    description = "Forth implementation for the TI-84+ calculator";
     homepage = "https://github.com/siraben/ti84-forth";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ siraben ];

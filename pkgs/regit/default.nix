@@ -22,7 +22,7 @@ buildGoModule {
 
   meta = {
     mainProgram = "regit-go";
-    description = "A Tiny Git-compatible Git Implementation";
+    description = "Git-compatible version control system written in Go";
     homepage = "https://github.com/WithGJR/regit-go";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ siraben ];

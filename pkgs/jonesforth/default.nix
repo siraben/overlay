@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
   '';
 
   meta = {
-    description = "Mirror of Richard WM Jones's excellent literate x86 assembly implementation of Forth";
+    description = "Literate Forth implementation in x86 assembly";
     homepage = "https://github.com/nornagon/jonesforth";
     maintainers = with lib.maintainers; [ siraben ];
     license = lib.licenses.publicDomain;

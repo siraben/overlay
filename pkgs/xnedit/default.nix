@@ -70,7 +70,7 @@ stdenv.mkDerivation rec {
     description = "Multi-purpose text editor for the X Window System";
     homepage = "https://github.com/unixwork/xnedit";
     license = lib.licenses.gpl2Plus;
-    maintainers = with lib.maintainers; [ ];
+    maintainers = [ ];
     platforms = lib.platforms.linux;
     mainProgram = "xnedit";
   };

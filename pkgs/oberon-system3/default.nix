@@ -195,7 +195,7 @@ stdenv.mkDerivation {
   '';
 
   meta = {
-    description = "Oberon System 3 Native — bare-metal OS for i386 and ARM32 (Raspberry Pi)";
+    description = "Bare-metal operating system for i386 and ARM32";
     homepage = "https://github.com/rochus-keller/OberonSystem3Native";
     license = lib.licenses.bsd3;
     maintainers = with lib.maintainers; [ siraben ];

@@ -26,7 +26,7 @@ buildGoModule rec {
   doCheck = false;
 
   meta = {
-    description = "A programming language designed for terminal scripting";
+    description = "Programming language for terminal scripting";
     homepage = "https://www.abs-lang.org/";
     license = lib.licenses.mit;
     maintainers = [ lib.maintainers.siraben ];

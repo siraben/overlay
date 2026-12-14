@@ -60,7 +60,7 @@ stdenv.mkDerivation rec {
 
   meta = {
     description =
-      "Text compression using Large Language Models"
+      "Text compression using large language models"
       + lib.optionalString cudaSupport " (with CUDA support)";
     homepage = "https://bellard.org/ts_zip/";
     license = lib.licenses.mit;

@@ -38,7 +38,7 @@ stdenv.mkDerivation {
   '';
 
   meta = {
-    description = "C64 NonSense Game Engine";
+    description = "Game engine for the Commodore 64";
     homepage = "https://github.com/YouDirk/c64-non-sense";
     license = lib.licenses.agpl3Plus;
     maintainers = with lib.maintainers; [ siraben ];

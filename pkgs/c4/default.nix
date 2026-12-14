@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
   '';
 
   meta = {
-    description = "C in four functions";
+    description = "C interpreter implemented in four functions";
     homepage = "https://github.com/rswier/c4";
     license = lib.licenses.gpl2;
     maintainers = with lib.maintainers; [ siraben ];

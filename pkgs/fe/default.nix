@@ -48,7 +48,7 @@ rustPlatform.buildRustPackage rec {
   '';
 
   meta = {
-    description = "A statically typed smart contract language for the Ethereum Virtual Machine";
+    description = "Statically typed smart contract language for the Ethereum Virtual Machine";
     homepage = "https://fe-lang.org/";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ siraben ];

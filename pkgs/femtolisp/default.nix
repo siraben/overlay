@@ -43,7 +43,7 @@ stdenv.mkDerivation {
   '';
 
   meta = {
-    description = "A lightweight, robust, scheme-like lisp implementation";
+    description = "Lightweight Scheme-like Lisp implementation";
     homepage = "https://github.com/JeffBezanson/femtolisp";
     license = lib.licenses.bsd3;
     maintainers = with lib.maintainers; [ siraben ];

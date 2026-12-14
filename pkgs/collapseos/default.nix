@@ -61,7 +61,7 @@ stdenv.mkDerivation rec {
   '';
 
   meta = {
-    description = "Bootstrap post-collapse technology - an operating system designed for resource-constrained environments";
+    description = "Operating system for resource-constrained computers";
     homepage = "https://git.sr.ht/~vdupras/collapseos";
     license = lib.licenses.cc0;
     mainProgram = "dusk";

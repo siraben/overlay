@@ -46,7 +46,7 @@ python3Packages.buildPythonApplication rec {
   pythonImportsCheck = [ "rmrl" ];
 
   meta = {
-    description = "reMarkable Rendering Library - render reMarkable documents to PDF";
+    description = "Render reMarkable documents to PDF";
     homepage = "https://github.com/rschroll/rmrl";
     license = lib.licenses.gpl3Plus;
     maintainers = with lib.maintainers; [ siraben ];

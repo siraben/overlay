@@ -39,7 +39,7 @@ stdenv.mkDerivation {
   '';
 
   meta = {
-    description = "A 16-bit bootsector Christmas tree demo";
+    description = "Christmas tree demo for a 16-bit boot sector";
     homepage = "https://github.com/cfallin/treeos";
     license = lib.licenses.gpl3Plus;
     maintainers = with lib.maintainers; [ siraben ];

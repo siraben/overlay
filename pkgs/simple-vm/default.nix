@@ -26,7 +26,7 @@ stdenv.mkDerivation {
 
   meta = {
     mainProgram = "simple-vm";
-    description = "Simple virtual machine which interprets bytecode";
+    description = "Virtual machine for interpreting bytecode";
     homepage = "https://github.com/skx/simple.vm";
 
     license = lib.licenses.gpl2Plus;

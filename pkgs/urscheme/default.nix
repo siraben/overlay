@@ -58,7 +58,7 @@ stdenv.mkDerivation rec {
   '';
 
   meta = {
-    description = "A Scheme compiler that generates x86 assembly";
+    description = "Scheme compiler that generates x86 assembly";
     homepage = "https://www.canonical.org/~kragen/sw/urscheme/";
     license = lib.licenses.gpl3Plus;
     maintainers = with lib.maintainers; [ siraben ];

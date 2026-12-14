@@ -31,7 +31,7 @@ buildGoModule rec {
   ];
 
   meta = {
-    description = "A tool to generate a graph of commits and branches from a git repository";
+    description = "Generate a graph of commits and branches in a Git repository";
     homepage = "https://github.com/alaingilbert/git2graph";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ siraben ];

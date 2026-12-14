@@ -90,7 +90,7 @@ stdenv.mkDerivation rec {
   '';
 
   meta = {
-    description = "Collapse OS port for the TI-84+ calculator";
+    description = "Port of Collapse OS to the TI-84+ calculator";
     homepage = "https://git.sr.ht/~vdupras/collapseos-ti84";
     license = lib.licenses.gpl3;
     mainProgram = "collapseos-ti84";

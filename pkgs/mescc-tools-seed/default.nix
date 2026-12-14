@@ -49,7 +49,7 @@ stdenvNoCC.mkDerivation rec {
   '';
 
   meta = {
-    description = "Collection of tools for the bootstrap process of creating a C compiler from a minimal seed";
+    description = "Tools for bootstrapping a C compiler from a minimal seed";
     homepage = "https://github.com/oriansj/stage0-posix";
     license = lib.licenses.gpl3Plus;
     maintainers = with lib.maintainers; [ siraben ];

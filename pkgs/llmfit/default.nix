@@ -49,7 +49,7 @@ rustPlatform.buildRustPackage {
   ];
 
   meta = {
-    description = "Find what LLM models run on your hardware";
+    description = "Identify large language models that fit the available hardware";
     homepage = "https://github.com/AlexsJones/llmfit";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ siraben ];

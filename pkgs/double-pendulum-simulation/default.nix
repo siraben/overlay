@@ -26,6 +26,7 @@ mkDerivation rec {
     base
     gloss
   ];
+  description = "Interactive double pendulum simulation";
   homepage = "https://github.com/lotz84/double-pendulum-simulation#readme";
   license = lib.licenses.bsd3;
   mainProgram = "double-pendulum-simulation-exe";

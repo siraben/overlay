@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
   '';
 
   meta = {
-    description = "A quick and very dirty Scheme interpreter";
+    description = "Minimal Scheme interpreter in C";
     homepage = "https://github.com/petermichaux/bootstrap-scheme";
     license = lib.licenses.agpl3Plus;
     platforms = lib.platforms.all;

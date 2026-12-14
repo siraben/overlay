@@ -60,7 +60,7 @@ stdenv.mkDerivation rec {
 
   meta = {
     description =
-      "Short Message Compression using neural network models"
+      "Short message compression using neural network models"
       + lib.optionalString cudaSupport " (with CUDA support)";
     homepage = "https://bellard.org/ts_sms/";
     license = lib.licenses.mit;

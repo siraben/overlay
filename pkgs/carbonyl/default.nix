@@ -156,7 +156,7 @@ stdenv.mkDerivation rec {
       fromSource
       binaryNativeCode
     ];
-    maintainers = with lib.maintainers; [ ];
+    maintainers = [ ];
     platforms = [ "x86_64-linux" ];
     mainProgram = "carbonyl";
   };
