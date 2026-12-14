@@ -38,6 +38,7 @@ let
     ];
 
     buildPhase = ''
+      runHook preBuild
       cp -r ${op2-src} op2
       chmod -R u+w op2
 
@@ -49,12 +50,15 @@ let
 
       $CC -std=c99 -O2 -o multibootlinker op2/tools/multibootlinker.c
       $CC -std=c99 -O2 -o aosfstool ${activeoberon-src}/Tools/AosFs/aosfstool.c
+      runHook postBuild
     '';
 
     installPhase = ''
+      runHook preInstall
       mkdir -p $out/bin $out/share/op2
       install -m755 op2/c99/op2-i386 op2/c99/op2-arm32 multibootlinker aosfstool $out/bin/
       cp op2/c99/OPA.Data $out/share/op2/
+      runHook postInstall
     '';
   };
 
@@ -85,6 +89,7 @@ let
       nativeBuildInputs = [ toolchain ];
 
       buildPhase = ''
+        runHook preBuild
         mkdir -p staging
         cp rootfs/* staging/
         ${lib.concatMapStringsSep "\n" (d: "cp ${d}/*.Mod staging/") modDirs}
@@ -106,9 +111,11 @@ let
           [ -f "$f" ] && [ "$f" != "drive.img" ] && aosfstool add drive.img "$f"
         done
         mv drive.img ../
+        runHook postBuild
       '';
 
       installPhase = ''
+        runHook preInstall
         mkdir -p $out
         cp ../image.bin $out/
         cp ../drive.img $out/
@@ -120,6 +127,7 @@ let
         if [ $po2 -ne $size ]; then
           truncate -s $po2 $out/drive.img
         fi
+        runHook postInstall
       '';
     };
 
@@ -163,6 +171,7 @@ stdenv.mkDerivation {
   nativeBuildInputs = [ makeWrapper ];
 
   installPhase = ''
+    runHook preInstall
     mkdir -p $out/share/oberon-system3/{i386,arm32} $out/bin
 
     cp ${i386}/image.bin ${i386}/drive.img $out/share/oberon-system3/i386/
@@ -182,6 +191,7 @@ stdenv.mkDerivation {
       --add-flags "-serial stdio" \
       --add-flags "-usb -device usb-kbd -device usb-mouse" \
       --add-flags "-drive file=$out/share/oberon-system3/arm32/drive.img,format=raw,if=sd,snapshot=on"
+    runHook postInstall
   '';
 
   meta = {

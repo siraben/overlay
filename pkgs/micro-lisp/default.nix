@@ -21,16 +21,20 @@ stdenv.mkDerivation {
     "micro-lisp"
   ];
 
-  doCheck = stdenv.targetPlatform == stdenv.buildPlatform;
+  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
 
   checkPhase = ''
+    runHook preCheck
     patchShebangs ./test.sh
     make test
+    runHook postCheck
   '';
 
   installPhase = ''
+    runHook preInstall
     mkdir -p $out/bin
     cp micro-lisp mlisp89 $out/bin
+    runHook postInstall
   '';
 
   meta = {

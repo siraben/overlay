@@ -24,14 +24,18 @@ stdenv.mkDerivation {
   ];
 
   buildPhase = ''
+    runHook preBuild
     make floppy.img
+    runHook postBuild
   '';
 
   installPhase = ''
+    runHook preInstall
     mkdir -p $out/share/treeos $out/bin
     cp floppy.img $out/share/treeos/
     makeWrapper ${qemu}/bin/qemu-system-x86_64 $out/bin/treeos \
       --add-flags "-fda $out/share/treeos/floppy.img -snapshot"
+    runHook postInstall
   '';
 
   meta = {

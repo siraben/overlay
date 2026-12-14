@@ -28,11 +28,15 @@ stdenv.mkDerivation rec {
   ];
 
   buildPhase = ''
+    runHook preBuild
     ${stdenv.cc.targetPrefix}cc -O2 -o c4 c4.c
+    runHook postBuild
   '';
 
   installPhase = ''
+    runHook preInstall
     install -Dm755 c4 -t $out/bin
+    runHook postInstall
   '';
 
   meta = {

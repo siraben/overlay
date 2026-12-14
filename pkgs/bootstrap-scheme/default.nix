@@ -26,11 +26,15 @@ stdenv.mkDerivation rec {
   buildInputs = lib.optional withGmp gmp;
 
   buildPhase = ''
+    runHook preBuild
     ${stdenv.cc.targetPrefix}cc -Wall -ansi -O2 ${lib.optionalString withGmp "-lgmp"} -o scheme scheme.c
+    runHook postBuild
   '';
 
   installPhase = ''
+    runHook preInstall
     install -Dm755 scheme -t $out/bin
+    runHook postInstall
   '';
 
   meta = {
