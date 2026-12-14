@@ -21,9 +21,8 @@ stdenv.mkDerivation rec {
   };
 
   dusk = fetchurl {
-    url = "https://duskos.org/files/duskv9.tar.gz";
-    sha512 = "a5afb4a65252ef291f4935d5fb6cac0a7a77e34f8c4ec6b1ca08ebc9caded1255edc4fba3e9090acf2e1ecca9573ba12fe2d5aa42727460034a74bf708362075";
-    name = "duskv9.tar.gz";
+    url = "https://git.sr.ht/~vdupras/duskos/archive/v9.tar.gz";
+    hash = "sha256-NpkFZkNxbV9Tp34dlJjSnF7E/3ZVrRH588HFE7ay7s4=";
   };
 
   nativeBuildInputs = [
@@ -44,7 +43,8 @@ stdenv.mkDerivation rec {
 
     # Extract Dusk OS which is needed for bootstrapping
     tar zxf ${dusk}
-    export DUSKDIR=$(pwd)/duskv9
+    export DUSKDIR="$PWD/duskos-v9"
+    patchShebangs --build "$DUSKDIR"/{inlinefs,embedh}.sh
 
     # Copy ti84.fs to the expected location
     cp ti84.fs $DUSKDIR/cos/extra.fs
