@@ -70,7 +70,7 @@ let
   };
 
 in
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "carbonyl";
   inherit version;
 
@@ -133,7 +133,7 @@ stdenv.mkDerivation rec {
     makeWrapper $out/share/carbonyl/carbonyl $out/bin/carbonyl \
       --prefix LD_LIBRARY_PATH : "${
         lib.makeLibraryPath (
-          buildInputs
+          finalAttrs.buildInputs
           ++ [
             "$out/share/carbonyl"
           ]
@@ -160,4 +160,4 @@ stdenv.mkDerivation rec {
     platforms = [ "x86_64-linux" ];
     mainProgram = "carbonyl";
   };
-}
+})

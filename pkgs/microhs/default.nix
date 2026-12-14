@@ -5,14 +5,14 @@
   makeWrapper,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "microhs";
   version = "0.17.0.0";
 
   src = fetchFromGitHub {
     owner = "augustss";
     repo = "MicroHs";
-    tag = "v${version}";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-b5cmdXiNM/FczC+n/s4wytqrP7igMO5XAh0kNkcpQJ8=";
   };
 
@@ -39,4 +39,4 @@ stdenv.mkDerivation rec {
     maintainers = [ ];
     platforms = lib.platforms.all;
   };
-}
+})

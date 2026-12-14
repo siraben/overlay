@@ -8,14 +8,14 @@
   libx11,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "portablegl";
   version = "0.100.0";
 
   src = fetchFromGitHub {
     owner = "rswinkle";
     repo = "PortableGL";
-    tag = version;
+    tag = finalAttrs.version;
     hash = "sha256-OOqQFIXHiGfNK/CwK7qkGY6NRyhUbQ8hw5aVuLksXdM=";
   };
 
@@ -67,4 +67,4 @@ stdenv.mkDerivation rec {
     maintainers = with lib.maintainers; [ siraben ];
     platforms = lib.platforms.all;
   };
-}
+})

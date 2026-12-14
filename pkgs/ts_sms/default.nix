@@ -8,12 +8,12 @@
   cudaSupport ? false,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "ts_sms";
   version = "2024-12-26";
 
   src = fetchurl {
-    url = "https://bellard.org/ts_sms/ts_sms-${version}.tar.gz";
+    url = "https://bellard.org/ts_sms/ts_sms-${finalAttrs.version}.tar.gz";
     hash = "sha256-eWajeDNcoSwU+acAUPqBz0bl/Hvb9CQBMOKN9NTXrOQ=";
   };
 
@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
   installPhase = ''
     runHook preInstall
 
-    install -Dm644 readme.txt $out/share/doc/${pname}/readme.txt
+    install -Dm644 readme.txt $out/share/doc/${finalAttrs.pname}/readme.txt
     mkdir -p $out/{bin,lib}
 
     # Install libraries
@@ -69,4 +69,4 @@ stdenv.mkDerivation rec {
     platforms = [ "x86_64-linux" ];
     mainProgram = "ts_sms";
   };
-}
+})

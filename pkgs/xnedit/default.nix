@@ -18,14 +18,14 @@
   cctools,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "xnedit";
   version = "1.6.3";
 
   src = fetchFromGitHub {
     owner = "unixwork";
     repo = "xnedit";
-    rev = "v${version}";
+    rev = "v${finalAttrs.version}";
     hash = "sha256-vmI26l23M5pxQO7Gl9dQhy+/rNCMezerm9EN+oEO0lk=";
   };
 
@@ -74,4 +74,4 @@ stdenv.mkDerivation rec {
     platforms = lib.platforms.linux;
     mainProgram = "xnedit";
   };
-}
+})

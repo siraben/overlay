@@ -8,14 +8,14 @@
   ncurses,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "twin";
   version = "1.0.0";
 
   src = fetchFromGitHub {
     owner = "cosmos72";
     repo = "twin";
-    rev = "v${version}";
+    rev = "v${finalAttrs.version}";
     hash = "sha256-k8pYGNfIfVf+oQbivYTkiQtJzeXX0ftrArVV8SEOAH0=";
   };
 
@@ -43,4 +43,4 @@ stdenv.mkDerivation rec {
     mainProgram = "twin";
     platforms = lib.platforms.linux;
   };
-}
+})

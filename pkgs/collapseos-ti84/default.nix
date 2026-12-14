@@ -10,7 +10,7 @@
   util-linux,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "collapseos-ti84";
   version = "0-unstable-2024-08-21";
 
@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
     runHook preBuild
 
     # Extract Dusk OS which is needed for bootstrapping
-    tar zxf ${dusk}
+    tar zxf ${finalAttrs.dusk}
     export DUSKDIR="$PWD/duskos-v9"
     patchShebangs --build "$DUSKDIR"/{inlinefs,embedh}.sh
 
@@ -96,4 +96,4 @@ stdenv.mkDerivation rec {
     mainProgram = "collapseos-ti84";
     platforms = lib.platforms.linux;
   };
-}
+})

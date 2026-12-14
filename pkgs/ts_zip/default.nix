@@ -8,12 +8,12 @@
   cudaSupport ? false,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "ts_zip";
   version = "2024-03-02";
 
   src = fetchurl {
-    url = "https://bellard.org/ts_zip/ts_zip-${version}.tar.gz";
+    url = "https://bellard.org/ts_zip/ts_zip-${finalAttrs.version}.tar.gz";
     hash = "sha256-Swcsaqh5GV8Huo8Oce6IkI2kPfDo2vXo22UhYSR1T/E=";
   };
 
@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
   installPhase = ''
     runHook preInstall
 
-    install -Dm644 readme.txt $out/share/doc/${pname}/readme.txt
+    install -Dm644 readme.txt $out/share/doc/${finalAttrs.pname}/readme.txt
     mkdir -p $out/{bin,lib}
 
     # Install libraries
@@ -69,4 +69,4 @@ stdenv.mkDerivation rec {
     platforms = [ "x86_64-linux" ];
     mainProgram = "ts_zip";
   };
-}
+})

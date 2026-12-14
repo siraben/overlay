@@ -29,12 +29,12 @@ let
   };
   architecture = architectures.${stdenvNoCC.hostPlatform.system};
 in
-stdenvNoCC.mkDerivation rec {
+stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "mescc-tools-seed";
   version = "1.9.1";
 
   src = fetchurl {
-    url = "https://github.com/oriansj/stage0-posix/releases/download/Release_${version}/stage0-posix-${version}.tar.gz";
+    url = "https://github.com/oriansj/stage0-posix/releases/download/Release_${finalAttrs.version}/stage0-posix-${finalAttrs.version}.tar.gz";
     hash = "sha256-9P3aZ13pCrA0/TRn70PN3/YbPTcvjg5cLSXRRfIkIm8=";
   };
 
@@ -55,4 +55,4 @@ stdenvNoCC.mkDerivation rec {
     maintainers = with lib.maintainers; [ siraben ];
     platforms = builtins.attrNames architectures;
   };
-}
+})

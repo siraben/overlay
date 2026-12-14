@@ -7,12 +7,12 @@
   pkgsi686Linux,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "urscheme";
   version = "3";
 
   src = fetchurl {
-    url = "https://www.canonical.org/~kragen/sw/urscheme/urscheme-${version}.tar.gz";
+    url = "https://www.canonical.org/~kragen/sw/urscheme/urscheme-${finalAttrs.version}.tar.gz";
     hash = "sha256-GWrVdlhOpJ0Ix9ojovv/rMH3OtvzvwoqcIRzVrL82R0=";
   };
 
@@ -68,4 +68,4 @@ stdenv.mkDerivation rec {
     ];
     mainProgram = "urscheme-compiler";
   };
-}
+})

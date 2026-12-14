@@ -16,12 +16,12 @@ let
     hash = "sha256-F/fb5LL8c/CuOFJJS/+iVkpKfuogRReSc7LfqhweB1Q=";
   };
 in
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "collapseos";
   version = "0-unstable-2025-03-25";
 
   src = fetchgit {
-    url = "https://git.sr.ht/~vdupras/${pname}";
+    url = "https://git.sr.ht/~vdupras/${finalAttrs.pname}";
     rev = "1d0cf3d1e602fe2f3dc05b1b856fd8b01fc8fe93";
     hash = "sha256-asNPvBKQJVUXNGzViCNd5ttM6KY91r0wPdoxYJ8Bf2U=";
   };
@@ -68,4 +68,4 @@ stdenv.mkDerivation rec {
     maintainers = with lib.maintainers; [ siraben ];
     platforms = lib.platforms.unix;
   };
-}
+})
