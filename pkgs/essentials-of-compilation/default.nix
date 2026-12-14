@@ -2,7 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  texlive,
+  texliveFull,
 }:
 
 stdenv.mkDerivation rec {
@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
     hash = "sha256-R85H3ey1hSZo1zLb4/LZQHhjFZrxqOTNrYndhTgrYK8=";
   };
 
-  nativeBuildInputs = [ texlive.combined.scheme-full ];
+  nativeBuildInputs = [ texliveFull ];
 
   installPhase = ''
     runHook preInstall
