@@ -64,6 +64,13 @@ stdenv.mkDerivation rec {
     homepage = "https://www.gnu.org/software/mes/";
     license = lib.licenses.gpl3Plus;
     maintainers = with lib.maintainers; [ siraben ];
-    platforms = lib.platforms.linux;
+    # Mes 0.28's configure supports these native Linux targets. Its AArch64
+    # bootstrap uses armhf; there are no include/linux/aarch64 headers.
+    platforms = [
+      "i686-linux"
+      "x86_64-linux"
+      "armv7l-linux"
+      "riscv64-linux"
+    ];
   };
 }

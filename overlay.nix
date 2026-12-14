@@ -114,9 +114,30 @@ in
   femtolisp = callPackage ./pkgs/femtolisp { };
   gambas3 = callPackage ./pkgs/gambas3 { };
   git2graph = callPackage ./pkgs/git2graph { };
-  hermes-agent = hermesAgentFlake.packages.${prev.stdenv.hostPlatform.system}.default.override {
-    version = "0.23.5";
-  };
+  hermes-agent =
+    let
+      host = prev.stdenv.hostPlatform.system;
+      # The upstream pnpm store hash is for Linux. Use the same locked
+      # package set, changing only the frontend dependency hash on macOS.
+      darwinPkgs = hermesAgentFlake.inputs.nixpkgs.legacyPackages.${host}.extend (
+        _: pkgs: {
+          fetchPnpmDeps =
+            args:
+            pkgs.fetchPnpmDeps (
+              args
+              // {
+                hash = "sha256-W5V/4xsKZKolR2MQL5GN9GBa7844IPNmKVTTcLaZnvI=";
+              }
+            );
+        }
+      );
+    in
+    hermesAgentFlake.packages.${host}.default.override (
+      {
+        version = "0.23.5";
+      }
+      // prev.lib.optionalAttrs (host == "aarch64-darwin") { inherit (darwinPkgs) callPackage; }
+    );
   infer =
     # Nixpkgs now packages Infer 1.3.0 from source, but marks it broken on Darwin.
     if prev.stdenv.hostPlatform.isLinux && prev.lib.versionAtLeast prev.infer.version "1.3.0" then

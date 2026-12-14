@@ -3,8 +3,8 @@ name: CI
 on:
   push:
     branches: [master]
+  # Include stacked PRs whose base is another feature branch.
   pull_request:
-    branches: [master]
 
 permissions:
   contents: read
@@ -78,4 +78,6 @@ jobs:
           name: siraben
           skipPush: true
       - name: Check flake
-        run: nix flake check --impure --no-build
+        # Hermes reads uv.lock from a filtered source. A clean runner needs
+        # a writable store to materialize it during evaluation.
+        run: nix flake check --impure
