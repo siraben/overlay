@@ -6,7 +6,7 @@
   gnumake,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation {
   pname = "relayouter";
   version = "unstable-2025-08-01";
 

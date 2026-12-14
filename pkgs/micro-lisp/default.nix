@@ -5,7 +5,7 @@
   libbsd,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation {
   name = "micro-lisp";
 
   src = fetchFromGitHub {

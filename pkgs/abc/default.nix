@@ -14,7 +14,7 @@ let
     "DESTMAN=${placeholder "out"}/share/man/man1"
   ];
 in
-stdenv.mkDerivation rec {
+stdenv.mkDerivation {
   pname = "abc";
   version = "unstable-2025-11-28";
 

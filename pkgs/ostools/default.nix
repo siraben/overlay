@@ -4,7 +4,7 @@
   fetchzip,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation {
   pname = "ostools";
   version = "unstable-2004-09-02";
 

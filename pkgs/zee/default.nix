@@ -6,7 +6,7 @@
   openssl,
 }:
 
-rustPlatform.buildRustPackage rec {
+rustPlatform.buildRustPackage {
   pname = "zee";
   version = "unstable-2025-02-06";
 

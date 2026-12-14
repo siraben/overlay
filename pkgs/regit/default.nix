@@ -5,7 +5,7 @@
   fetchFromGitHub,
 }:
 
-buildGoModule rec {
+buildGoModule {
   pname = "regit";
   version = "unstable-2021-08-27";
 
