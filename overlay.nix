@@ -165,6 +165,7 @@ in
   options-implied-probability = final.oipd;
   ostools = callPackage ./pkgs/ostools { };
   PortableGL = callPackage ./pkgs/PortableGL { };
+  prisma-access-browser = callPackage ./pkgs/prisma-access-browser { };
   regit = callPackage ./pkgs/regit { };
   relay-outer = callPackage ./pkgs/relayouter { };
   rmrl = callPackage ./pkgs/rmrl { };

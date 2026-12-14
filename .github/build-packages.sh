@@ -12,9 +12,12 @@ for package in "${targets[@]}"; do
   if nix build --impure --no-link --print-build-logs --print-out-paths \
       --option timeout "$BUILD_TIMEOUT" ".#packages.$SYSTEM.$package" \
       > "$RUNNER_TEMP/current-package-paths"; then
-    while IFS= read -r path; do
-      printf '%s\n' "$path" >> "$RUNNER_TEMP/package-store-paths"
-    done < "$RUNNER_TEMP/current-package-paths"
+    # Build Prisma in CI, but do not redistribute the vendor binary via Cachix.
+    if [[ $package != prisma-access-browser ]]; then
+      while IFS= read -r path; do
+        printf '%s\n' "$path" >> "$RUNNER_TEMP/package-store-paths"
+      done < "$RUNNER_TEMP/current-package-paths"
+    fi
     status=passed
   else
     printf '::error::%s failed on %s\n' "$package" "$SYSTEM"
