@@ -6,7 +6,7 @@
 
 stdenv.mkDerivation {
   pname = "ostools";
-  version = "unstable-2004-09-02";
+  version = "0-unstable-2004-09-02";
 
   src = fetchzip {
     url = "https://www.ticalc.org/pub/unix/ostools.zip";

@@ -8,7 +8,7 @@
 
 stdenv.mkDerivation {
   pname = "relayouter";
-  version = "unstable-2025-08-01";
+  version = "0-unstable-2025-08-01";
 
   src = fetchFromGitHub {
     owner = "peachey2k2";

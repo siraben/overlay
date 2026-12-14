@@ -10,7 +10,7 @@
 
 buildPythonApplication rec {
   pname = "kickthemout";
-  version = "unstable-2019-11-27";
+  version = "0-unstable-2019-11-27";
 
   src = fetchFromGitHub {
     owner = "k4m4";

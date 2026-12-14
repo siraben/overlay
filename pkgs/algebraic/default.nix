@@ -6,7 +6,7 @@
 
 python3Packages.buildPythonApplication {
   pname = "algebraic";
-  version = "unstable-2019-08-14";
+  version = "0-unstable-2019-08-14";
 
   src = fetchgit {
     url = "https://gist.github.com/andrejbauer/884ef9697384097491834a48d39f3e62";

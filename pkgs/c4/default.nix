@@ -5,11 +5,12 @@
   fetchpatch,
 }:
 
-stdenv.mkDerivation rec {
-  name = "c4";
+stdenv.mkDerivation {
+  pname = "c4";
+  version = "0-unstable-2017-08-21";
   src = fetchFromGitHub {
     owner = "rswier";
-    repo = name;
+    repo = "c4";
     rev = "3f098f3ea825f7865a2fbffd770df4ab72978622";
     hash = "sha256-34fYlKf10fkvTWBKjbgxwOzEQ/4b13PSa4LjNDjXZ/8=";
   };

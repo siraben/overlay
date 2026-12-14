@@ -9,7 +9,7 @@
 
 stdenv.mkDerivation {
   pname = "treeos";
-  version = "unstable-2019-12-25";
+  version = "0-unstable-2025-12-24";
 
   src = fetchFromGitHub {
     owner = "cfallin";

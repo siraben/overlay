@@ -13,14 +13,14 @@
 #
 # Pinned to the master commit from CakeML regression job 3321 (green
 # CI build, 2026-04-30); see `hol4.nix` for why CI commits beat tags.
-stdenv.mkDerivation (finalAttrs: {
+stdenv.mkDerivation {
   pname = "cakeml";
-  version = "36b77a20d80469c9adae85da745e9d374127f6e0";
+  version = "0-unstable-2026-04-30";
 
   src = fetchFromGitHub {
     owner = "CakeML";
     repo = "cakeml";
-    rev = finalAttrs.version;
+    rev = "36b77a20d80469c9adae85da745e9d374127f6e0";
     hash = "sha256-Yd45Jbe4qpWmCcbG2UAi4m40vvyG+0ReVG7xvQOJp18=";
   };
 
@@ -70,4 +70,4 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = [ ];
     platforms = [ "x86_64-linux" ];
   };
-})
+}

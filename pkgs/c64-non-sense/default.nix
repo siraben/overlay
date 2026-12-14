@@ -8,7 +8,7 @@
 
 stdenv.mkDerivation {
   pname = "c64-non-sense";
-  version = "unstable-2025-12-15";
+  version = "0-unstable-2025-12-15";
 
   src = fetchFromGitHub {
     owner = "YouDirk";

@@ -6,7 +6,7 @@
 
 stdenv.mkDerivation {
   pname = "crchack";
-  version = "unstable-2024-03-30";
+  version = "0-unstable-2024-03-30";
 
   src = fetchFromGitHub {
     owner = "resilar";

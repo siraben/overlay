@@ -6,7 +6,7 @@
 
 stdenv.mkDerivation {
   pname = "attoforth";
-  version = "unstable-2019-01-05";
+  version = "0-unstable-2019-01-05";
 
   src = fetchFromGitHub {
     owner = "tabemann";

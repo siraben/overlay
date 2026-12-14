@@ -9,7 +9,7 @@
 }:
 
 stdenv.mkDerivation rec {
-  pname = "PortableGL";
+  pname = "portablegl";
   version = "0.100.0";
 
   src = fetchFromGitHub {

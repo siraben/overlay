@@ -6,7 +6,8 @@
 }:
 
 stdenv.mkDerivation {
-  name = "micro-lisp";
+  pname = "micro-lisp";
+  version = "0-unstable-2019-12-13";
 
   src = fetchFromGitHub {
     owner = "alve1801";

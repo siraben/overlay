@@ -8,7 +8,7 @@
 
 buildGoModule rec {
   pname = "git2graph";
-  version = "unstable-2024-11-02";
+  version = "0-unstable-2024-11-02";
 
   src = fetchFromGitHub {
     owner = "alaingilbert";

@@ -6,20 +6,21 @@
   withGmp ? true,
 }:
 
-stdenv.mkDerivation rec {
-  name = "bootstrap-scheme";
+stdenv.mkDerivation {
+  pname = "bootstrap-scheme";
+  version = if withGmp then "0-unstable-2018-02-27" else "0-unstable-2010-01-25";
   src =
     if withGmp then
       fetchFromGitHub {
         owner = "siraben";
-        repo = name;
+        repo = "bootstrap-scheme";
         rev = "994e41ca773c14558c69ae2c4c9967d9d7895b6d";
         hash = "sha256-CM7zFaoQdswVmUCEmDJDmXgzfDUcWvQhEAa5UoMciiw=";
       }
     else
       fetchFromGitHub {
         owner = "petermichaux";
-        repo = name;
+        repo = "bootstrap-scheme";
         rev = "eaa98de2c96635eaed06ec73b20c96826e360f10";
         hash = "sha256-IA/aQIWvvbCCy+YD5PmPoR7C4MxOQwqr+bROywSdoUA=";
       };

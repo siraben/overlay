@@ -16,7 +16,7 @@ let
 in
 stdenv.mkDerivation {
   pname = "abc";
-  version = "unstable-2025-11-28";
+  version = "0-unstable-2025-11-29";
 
   src = fetchFromGitHub {
     owner = "gvanrossum";

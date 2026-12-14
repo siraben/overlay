@@ -8,7 +8,7 @@
 
 rustPlatform.buildRustPackage {
   pname = "zee";
-  version = "unstable-2025-02-06";
+  version = "0.3.2-unstable-2025-02-06";
 
   src = fetchFromGitHub {
     owner = "mcobzarenco";
