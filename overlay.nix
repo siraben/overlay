@@ -85,7 +85,6 @@ in
 {
   abc = callPackage ./pkgs/abc { };
   agent-deck = callPackage ./pkgs/agent-deck { };
-  agent-safehouse = callPackage ./pkgs/agent-safehouse { };
   abs = callPackage ./pkgs/abs { };
   acme = callPackage ./pkgs/acme { };
   algebraic = callPackage ./pkgs/algebraic { };
@@ -104,13 +103,12 @@ in
     polyml-cakeml = final.polyml-cakeml;
     hol4-cakeml = final.hol4-cakeml;
   };
-  ccusage = callPackage ./pkgs/ccusage { };
   cistercian = callPackage ./pkgs/cistercian { };
   collapseos = callPackage ./pkgs/collapseos { };
   collapseos-ti84 = callPackage ./pkgs/collapseos-ti84 { };
   crchack = callPackage ./pkgs/crchack { };
   double-pendulum-simulation = prev.haskellPackages.callPackage ./pkgs/double-pendulum-simulation { };
-  edge-tts = callPackage ./pkgs/edge-tts { };
+  edge-tts = prev.python3Packages.edge-tts;
   essentials-of-compilation = callPackage ./pkgs/essentials-of-compilation { };
   fe = callPackage ./pkgs/fe { };
   femtolisp = callPackage ./pkgs/femtolisp { };
@@ -129,8 +127,10 @@ in
   llmfit = callPackage ./pkgs/llmfit { };
   kickthemout = prev.python3Packages.callPackage ./pkgs/kickthemout { };
   lang-narrow = prev.ocamlPackages.callPackage ./pkgs/lang-narrow { };
-  lue = callPackage ./pkgs/lue { };
-  mapscii = callPackage ./pkgs/mapscii { };
+  # Keep playback cleanup scoped to lue's own processes.
+  lue = prev.lue.overridePythonAttrs (old: {
+    patches = (old.patches or [ ]) ++ [ ./pkgs/lue/stop-only-tracked-playback.patch ];
+  });
   mes = callPackage ./pkgs/mes { };
   micro-lisp = callPackage ./pkgs/micro-lisp { };
   microhs = callPackage ./pkgs/microhs { };
@@ -147,9 +147,18 @@ in
   regit = callPackage ./pkgs/regit { };
   relay-outer = callPackage ./pkgs/relayouter { };
   rmrl = callPackage ./pkgs/rmrl { };
-  rmview = prev.libsForQt5.callPackage ./pkgs/rmview { };
-  roc = callPackage ./pkgs/roc { };
-  runpodctl = callPackage ./pkgs/runpodctl { };
+  # The CLI invokes ssh and rsync by name for remote operations.
+  runpodctl = prev.runpodctl.overrideAttrs (old: {
+    nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ prev.makeWrapper ];
+    postInstall = (old.postInstall or "") + ''
+      wrapProgram "$out/bin/runpodctl" --prefix PATH : ${
+        prev.lib.makeBinPath [
+          prev.openssh
+          prev.rsync
+        ]
+      }
+    '';
+  });
   simple-vm = callPackage ./pkgs/simple-vm { };
   squirrel = callPackage ./pkgs/squirrel { };
   ti84-forth = callPackage ./pkgs/ti84-forth { };
@@ -168,6 +177,5 @@ in
   twin = callPackage ./pkgs/twin { };
   urscheme = callPackage ./pkgs/urscheme { };
   xnedit = callPackage ./pkgs/xnedit { };
-  zchaff = callPackage ./pkgs/zchaff { };
   zee = callPackage ./pkgs/zee { };
 }
