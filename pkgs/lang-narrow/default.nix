@@ -36,6 +36,7 @@ buildDunePackage {
   meta = {
     description = "Programming language with flow typing and structural type narrowing";
     homepage = "https://github.com/ayazhafiz/lang_narrow";
+    license = lib.licenses.unfree;
     maintainers = with lib.maintainers; [ siraben ];
     platforms = lib.platforms.unix;
     mainProgram = "lang-narrow";
