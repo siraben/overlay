@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
     owner = "tabemann";
     repo = "attoforth";
     rev = "887268d84c73bbf56d4f991889a81d56569eef79";
-    sha256 = "sha256-cSiClCyI+awT27ewL8UFpXb/BWbPF5HxzmvtWhMH1lk=";
+    hash = "sha256-cSiClCyI+awT27ewL8UFpXb/BWbPF5HxzmvtWhMH1lk=";
   };
 
   postPatch = ''

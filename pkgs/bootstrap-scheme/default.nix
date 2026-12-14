@@ -14,14 +14,14 @@ stdenv.mkDerivation rec {
         owner = "siraben";
         repo = name;
         rev = "994e41ca773c14558c69ae2c4c9967d9d7895b6d";
-        sha256 = "0b4a3j1m5f8620hz8nhw6my36y4r8cr9i120k4awqxhhm8az7kh8";
+        hash = "sha256-CM7zFaoQdswVmUCEmDJDmXgzfDUcWvQhEAa5UoMciiw=";
       }
     else
       fetchFromGitHub {
         owner = "petermichaux";
         repo = name;
         rev = "eaa98de2c96635eaed06ec73b20c96826e360f10";
-        sha256 = "0h51kl2cnkmlz6mhlhsfrkhc47m1izwy80z6rf1b1gdghm0dl3r0";
+        hash = "sha256-IA/aQIWvvbCCy+YD5PmPoR7C4MxOQwqr+bROywSdoUA=";
       };
   buildInputs = lib.optional withGmp gmp;
 

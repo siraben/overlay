@@ -12,7 +12,7 @@ python3Packages.buildPythonApplication rec {
     owner = "rschroll";
     repo = "rmrl";
     rev = "v${version}";
-    sha256 = "sha256-Jqxj/0O/gMubMqoOKjtp/qgxWA5GJ2KL6Epgejoom2c=";
+    hash = "sha256-Jqxj/0O/gMubMqoOKjtp/qgxWA5GJ2KL6Epgejoom2c=";
   };
 
   pyproject = true;

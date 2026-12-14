@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
 
   src = fetchurl {
     url = "https://fms.komkon.org/ATI85/AlmostTI13-Unix-DougMelton-051409.tar.gz";
-    sha256 = "1bip3m3c4fizvydwkll7ci8zra8ip5y2xfja9wpwcn9rq39dgp63";
+    hash = "sha256-w9zX0sA5WcYvT0q6Lny5Ean8UWSH0smb3z86wkYdN64=";
   };
 
   nativeBuildInputs = [ pkg-config ];

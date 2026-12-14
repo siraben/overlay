@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
 
   src = fetchurl {
     url = "https://bellard.org/ts_sms/ts_sms-${version}.tar.gz";
-    sha256 = "eWajeDNcoSwU+acAUPqBz0bl/Hvb9CQBMOKN9NTXrOQ=";
+    hash = "sha256-eWajeDNcoSwU+acAUPqBz0bl/Hvb9CQBMOKN9NTXrOQ=";
   };
 
   nativeBuildInputs = [

@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
     owner = "alve1801";
     repo = "micro-lisp";
     rev = "faa448de9c7e407ad1d31bb7ec0c10f2367fc736";
-    sha256 = "0ignsvn7vhrgyy60nzbjllngrkkc73x19gsyd3fnpa9vkapdsr40";
+    hash = "sha256-gGTdrpo7qWvdaF6/FPo4bM78LKVyfQuM9y/DfezW9kU=";
   };
 
   buildInputs = [ libbsd ];

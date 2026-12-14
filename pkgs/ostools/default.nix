@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
 
   src = fetchzip {
     url = "https://www.ticalc.org/pub/unix/ostools.zip";
-    sha256 = "1jrwm1x68zg0bawgxdgw0gfyjyj36f7l56xx98wm3djg0n8xlv96";
+    hash = "sha256-Jm3akQVPtlE5Sr2bQo8zQ3rp3QP8tf64WuB9ZHqoPMs=";
   };
 
   buildPhase = ''

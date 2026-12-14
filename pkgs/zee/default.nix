@@ -14,7 +14,7 @@ rustPlatform.buildRustPackage rec {
     owner = "mcobzarenco";
     repo = "zee";
     rev = "613377e79278068316f3c257fa6566688cac6a2a";
-    sha256 = "sha256-r/BpTzAI50da5Upy14mJHaGRQq9j1rgmdbk6BqOU/ck=";
+    hash = "sha256-r/BpTzAI50da5Upy14mJHaGRQq9j1rgmdbk6BqOU/ck=";
     fetchSubmodules = true;
   };
 

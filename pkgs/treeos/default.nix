@@ -15,7 +15,7 @@ stdenv.mkDerivation {
     owner = "cfallin";
     repo = "treeos";
     rev = "eed652cff0286b5ad3ec66724927e606d35a5694";
-    sha256 = "0sn16wf5d1fcmlfqj3bb7l09lsjbxxmc6kxazhgj2rla2i8299ah";
+    hash = "sha256-UKUkUBSKZiEf/KpPw2rvS2qaAD1rDYkdrcyFVhw3wWo=";
   };
 
   nativeBuildInputs = [

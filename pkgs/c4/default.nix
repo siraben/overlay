@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
     owner = "rswier";
     repo = name;
     rev = "3f098f3ea825f7865a2fbffd770df4ab72978622";
-    sha256 = "sha256-34fYlKf10fkvTWBKjbgxwOzEQ/4b13PSa4LjNDjXZ/8=";
+    hash = "sha256-34fYlKf10fkvTWBKjbgxwOzEQ/4b13PSa4LjNDjXZ/8=";
   };
 
   # Upstream's 64-bit support prevents pointer truncation on native builds.

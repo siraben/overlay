@@ -12,7 +12,7 @@ rustPlatform.buildRustPackage rec {
     owner = "ahhhh6980";
     repo = "mosaic";
     tag = "v${version}";
-    sha256 = "sha256-0v4sCSCPJvWLy8Y8yPzucxtg2yk1+G4BNBGZNWfKgrs=";
+    hash = "sha256-0v4sCSCPJvWLy8Y8yPzucxtg2yk1+G4BNBGZNWfKgrs=";
   };
 
   cargoPatches = [

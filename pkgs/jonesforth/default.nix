@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
     owner = "nornagon";
     repo = name;
     rev = "4f853252f715132e7716cbd44e5306cefb6a6fec";
-    sha256 = "1ns2s1dpxpqi3gqfz2km7dzpnp2xh5din7p3dvbp9p244camr534";
+    hash = "sha256-ZJRcFSNE3HTXbuMeG1uBXVx7fzt1iu/wGxHfflvQQts=";
   };
 
   nativeBuildInputs = [ gcc ];

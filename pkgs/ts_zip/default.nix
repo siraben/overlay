@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
 
   src = fetchurl {
     url = "https://bellard.org/ts_zip/ts_zip-${version}.tar.gz";
-    sha256 = "Swcsaqh5GV8Huo8Oce6IkI2kPfDo2vXo22UhYSR1T/E=";
+    hash = "sha256-Swcsaqh5GV8Huo8Oce6IkI2kPfDo2vXo22UhYSR1T/E=";
   };
 
   nativeBuildInputs = [
