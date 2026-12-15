@@ -17,17 +17,20 @@ stdenv.mkDerivation {
     hash = "sha256-xDYN3Ern83a5h8liJYpFBJ9BVzD5YyOJjiHGM5Za+X8=";
   };
 
-  nativeBuildInputs = [
-    llvmPackages.clang
-    time
-  ];
+  # The bootstrap chain runs every intermediate compiler on the build machine.
+  depsBuildBuild = [ llvmPackages.clang ];
+  nativeBuildInputs = [ time ];
 
   postPatch = ''
     patchShebangs --build bootsingularity.sh
   '';
 
   # Follow upstream's staged bootstrap, without building the website.
-  buildFlags = [ "precisely" ];
+  buildFlags = [ "precisely.c" ];
+
+  postBuild = ''
+    $CC -O3 precisely.c -o precisely -lm
+  '';
 
   installPhase = ''
     runHook preInstall
