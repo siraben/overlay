@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  buildPackages,
   fetchgit,
   fetchurl,
   pkg-config,
@@ -25,10 +26,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-NpkFZkNxbV9Tp34dlJjSnF7E/3ZVrRH588HFE7ay7s4=";
   };
 
+  depsBuildBuild = [ buildPackages.stdenv.cc ];
+
   nativeBuildInputs = [
     pkg-config
     makeWrapper
-    stdenv.cc.bintools.bintools
     util-linux
   ];
   buildInputs = [
@@ -49,8 +51,8 @@ stdenv.mkDerivation (finalAttrs: {
     # Copy ti84.fs to the expected location
     cp ti84.fs $DUSKDIR/cos/extra.fs
 
-    # Build Dusk
-    make -C $DUSKDIR dusk
+    # Both blkpack and dusk run on the build machine to generate the ROM.
+    make -C "$DUSKDIR" dusk CC="$CC_FOR_BUILD"
 
     # Create symlink for cos.blk
     ln -sf $DUSKDIR/fs/data/cos.blk cos.blk
@@ -62,6 +64,11 @@ stdenv.mkDerivation (finalAttrs: {
     echo "ROM built successfully"
     ls -la ti84.rom
 
+    # The emulator Makefile invokes pkg-config by name.
+    ${lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
+      ln -s "$(command -v "$PKG_CONFIG")" "$TMPDIR/pkg-config"
+      export PATH="$TMPDIR:$PATH"
+    ''}
     make -C emul ti84 CC="$CC"
 
     runHook postBuild
