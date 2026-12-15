@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
     mainProgram = "mhs";
     homepage = "https://github.com/augustss/MicroHs";
     license = lib.licenses.asl20;
-    maintainers = [ ];
+    maintainers = [ lib.maintainers.siraben ];
     platforms = lib.platforms.all;
   };
 })

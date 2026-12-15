@@ -88,6 +88,7 @@ let
     description = "Statically typed Lisp without a garbage collector for real-time applications";
     homepage = "https://github.com/carp-lang/Carp";
     license = lib.licenses.asl20;
+    maintainers = [ lib.maintainers.siraben ];
     mainProgram = "carp";
   };
 in
@@ -125,6 +126,7 @@ stdenv.mkDerivation {
     description = "Statically typed Lisp without a garbage collector for real-time applications";
     homepage = "https://github.com/carp-lang/Carp";
     license = lib.licenses.asl20;
+    maintainers = [ lib.maintainers.siraben ];
     mainProgram = "carp";
   };
 }

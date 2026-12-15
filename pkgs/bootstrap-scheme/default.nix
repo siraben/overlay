@@ -42,6 +42,7 @@ stdenv.mkDerivation {
     description = "Minimal Scheme interpreter in C";
     homepage = "https://github.com/petermichaux/bootstrap-scheme";
     license = lib.licenses.agpl3Plus;
+    maintainers = [ lib.maintainers.siraben ];
     platforms = lib.platforms.all;
     mainProgram = "scheme";
   };

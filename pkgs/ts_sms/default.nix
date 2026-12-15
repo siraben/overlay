@@ -64,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
       + lib.optionalString cudaSupport " (with CUDA support)";
     homepage = "https://bellard.org/ts_sms/";
     license = lib.licenses.mit;
-    maintainers = [ ];
+    maintainers = [ lib.maintainers.siraben ];
     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
     platforms = [ "x86_64-linux" ];
     mainProgram = "ts_sms";

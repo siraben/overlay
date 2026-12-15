@@ -67,7 +67,7 @@ stdenv.mkDerivation {
     license = lib.licenses.bsd3;
     mainProgram = "cake";
     sourceProvenance = with lib.sourceTypes; [ fromSource ];
-    maintainers = [ ];
+    maintainers = [ lib.maintainers.siraben ];
     platforms = [ "x86_64-linux" ];
   };
 }

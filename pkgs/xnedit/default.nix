@@ -70,7 +70,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "X11 text editor based on NEdit with Unicode support and antialiased text rendering";
     homepage = "https://github.com/unixwork/xnedit";
     license = lib.licenses.gpl2Plus;
-    maintainers = [ ];
+    maintainers = [ lib.maintainers.siraben ];
     platforms = lib.platforms.linux;
     mainProgram = "xnedit";
   };

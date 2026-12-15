@@ -55,7 +55,7 @@ python3Packages.buildPythonPackage rec {
     description = "Raw data media player";
     homepage = "https://github.com/nimaid/binary-waterfall";
     license = lib.licenses.gpl3Only;
-    maintainers = [ ];
+    maintainers = [ lib.maintainers.siraben ];
     mainProgram = "binary-waterfall";
   };
 }

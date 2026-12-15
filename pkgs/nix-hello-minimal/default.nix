@@ -9,5 +9,8 @@ dockerTools.buildImage {
   tag = "latest";
   copyToRoot = [ pkgsStatic.hello ];
   config.Cmd = [ "/bin/hello" ];
-  meta.platforms = lib.platforms.linux;
+  meta = {
+    maintainers = [ lib.maintainers.siraben ];
+    platforms = lib.platforms.linux;
+  };
 }

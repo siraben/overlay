@@ -156,7 +156,7 @@ stdenv.mkDerivation (finalAttrs: {
       fromSource
       binaryNativeCode
     ];
-    maintainers = [ ];
+    maintainers = [ lib.maintainers.siraben ];
     platforms = [ "x86_64-linux" ];
     mainProgram = "carbonyl";
   };

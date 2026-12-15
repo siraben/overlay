@@ -148,7 +148,7 @@ stdenv.mkDerivation (finalAttrs: {
     '';
     homepage = "https://gambas.sourceforge.net/";
     license = lib.licenses.gpl2Plus;
-    maintainers = [ ];
+    maintainers = [ lib.maintainers.siraben ];
     platforms = lib.platforms.linux;
     mainProgram = "gambas3";
   };

@@ -41,6 +41,6 @@ stdenv.mkDerivation {
     homepage = "https://github.com/peachey2k2/relayouter";
     license = lib.licenses.mit;
     platforms = [ "x86_64-linux" ];
-    maintainers = [ ];
+    maintainers = [ lib.maintainers.siraben ];
   };
 }

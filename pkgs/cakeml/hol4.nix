@@ -78,6 +78,6 @@ stdenv.mkDerivation {
     license = lib.licenses.bsd3;
     # This shared build tree requires the Linux sandbox's /build layout.
     platforms = lib.platforms.linux;
-    maintainers = [ ];
+    maintainers = [ lib.maintainers.siraben ];
   };
 }

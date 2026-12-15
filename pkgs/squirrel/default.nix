@@ -33,7 +33,7 @@ stdenv.mkDerivation {
     homepage = "http://squirrel-lang.org/";
     license = lib.licenses.mit;
     mainProgram = "sq";
-    maintainers = [ ];
+    maintainers = [ lib.maintainers.siraben ];
     platforms = lib.platforms.all;
   };
 }

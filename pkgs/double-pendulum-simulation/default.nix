@@ -29,5 +29,6 @@ mkDerivation rec {
   description = "Double pendulum simulation";
   homepage = "https://github.com/lotz84/double-pendulum-simulation#readme";
   license = lib.licenses.bsd3;
+  maintainers = [ lib.maintainers.siraben ];
   mainProgram = "double-pendulum-simulation-exe";
 }

@@ -93,6 +93,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Port of Collapse OS to the TI-84+ calculator";
     homepage = "https://git.sr.ht/~vdupras/collapseos-ti84";
     license = lib.licenses.gpl3;
+    maintainers = [ lib.maintainers.siraben ];
     mainProgram = "collapseos-ti84";
     platforms = lib.platforms.linux;
   };

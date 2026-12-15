@@ -9,7 +9,14 @@
 final: prev:
 
 let
-  inherit (prev) callPackage;
+  inherit (prev) callPackage lib;
+
+  # Retain upstream maintainers for packages reused by the overlay.
+  withOverlayMaintainer =
+    pkg:
+    lib.meta.addMetaAttrs {
+      maintainers = lib.unique ((pkg.meta.maintainers or [ ]) ++ [ lib.maintainers.siraben ]);
+    } pkg;
 
   # Hermes Agent ships a tested uv2nix package with its own locked dependency
   # graph. Reuse that package so the exact Python and Node dependency pins from
@@ -96,7 +103,7 @@ in
   carp = callPackage ./pkgs/carp { };
   c4 = callPackage ./pkgs/c4 { };
   c64-non-sense = callPackage ./pkgs/c64-non-sense { };
-  polyml-cakeml = callPackage ./pkgs/cakeml/polyml.nix { };
+  polyml-cakeml = withOverlayMaintainer (callPackage ./pkgs/cakeml/polyml.nix { });
   hol4-cakeml = callPackage ./pkgs/cakeml/hol4.nix { inherit (final) polyml-cakeml; };
   cakeml = callPackage ./pkgs/cakeml {
     inherit (final) polyml-cakeml hol4-cakeml;
@@ -106,7 +113,7 @@ in
   collapseos-ti84 = callPackage ./pkgs/collapseos-ti84 { };
   crchack = callPackage ./pkgs/crchack { };
   double-pendulum-simulation = prev.haskellPackages.callPackage ./pkgs/double-pendulum-simulation { };
-  inherit (prev.python3Packages) edge-tts;
+  edge-tts = withOverlayMaintainer prev.python3Packages.edge-tts;
   essentials-of-compilation = callPackage ./pkgs/essentials-of-compilation { };
   fe = callPackage ./pkgs/fe { };
   femtolisp = callPackage ./pkgs/femtolisp { };
@@ -130,16 +137,18 @@ in
         }
       );
     in
-    hermesAgentFlake.packages.${host}.default.override (
-      {
-        version = "0.23.5";
-      }
-      // prev.lib.optionalAttrs (host == "aarch64-darwin") { inherit (darwinPkgs) callPackage; }
+    withOverlayMaintainer (
+      hermesAgentFlake.packages.${host}.default.override (
+        {
+          version = "0.23.5";
+        }
+        // lib.optionalAttrs (host == "aarch64-darwin") { inherit (darwinPkgs) callPackage; }
+      )
     );
   infer =
     # Nixpkgs now packages Infer 1.3.0 from source, but marks it broken on Darwin.
-    if prev.stdenv.hostPlatform.isLinux && prev.lib.versionAtLeast prev.infer.version "1.3.0" then
-      prev.infer.override { withErlang = false; }
+    if prev.stdenv.hostPlatform.isLinux && lib.versionAtLeast prev.infer.version "1.3.0" then
+      withOverlayMaintainer (prev.infer.override { withErlang = false; })
     else
       callPackage ./pkgs/infer { inherit opamNix; };
   jonesforth = callPackage ./pkgs/jonesforth { };
@@ -147,9 +156,11 @@ in
   kickthemout = prev.python3Packages.callPackage ./pkgs/kickthemout { };
   lang-narrow = prev.ocamlPackages.callPackage ./pkgs/lang-narrow { };
   # Keep playback cleanup scoped to lue's own processes.
-  lue = prev.lue.overridePythonAttrs (old: {
-    patches = (old.patches or [ ]) ++ [ ./pkgs/lue/stop-only-tracked-playback.patch ];
-  });
+  lue = withOverlayMaintainer (
+    prev.lue.overridePythonAttrs (old: {
+      patches = (old.patches or [ ]) ++ [ ./pkgs/lue/stop-only-tracked-playback.patch ];
+    })
+  );
   mes = callPackage ./pkgs/mes { };
   micro-lisp = callPackage ./pkgs/micro-lisp { };
   microhs = callPackage ./pkgs/microhs { };
@@ -168,17 +179,19 @@ in
   relay-outer = callPackage ./pkgs/relayouter { };
   rmrl = callPackage ./pkgs/rmrl { };
   # The CLI invokes ssh and rsync by name for remote operations.
-  runpodctl = prev.runpodctl.overrideAttrs (old: {
-    nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ prev.makeWrapper ];
-    postInstall = (old.postInstall or "") + ''
-      wrapProgram "$out/bin/runpodctl" --prefix PATH : ${
-        prev.lib.makeBinPath [
-          prev.openssh
-          prev.rsync
-        ]
-      }
-    '';
-  });
+  runpodctl = withOverlayMaintainer (
+    prev.runpodctl.overrideAttrs (old: {
+      nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ prev.makeWrapper ];
+      postInstall = (old.postInstall or "") + ''
+        wrapProgram "$out/bin/runpodctl" --prefix PATH : ${
+          lib.makeBinPath [
+            prev.openssh
+            prev.rsync
+          ]
+        }
+      '';
+    })
+  );
   simple-vm = callPackage ./pkgs/simple-vm { };
   squirrel = callPackage ./pkgs/squirrel { };
   ti84-forth = callPackage ./pkgs/ti84-forth { };
