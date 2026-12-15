@@ -35,7 +35,7 @@ buildGoModule rec {
   '';
 
   meta = {
-    description = "Terminal-based AI coding assistant";
+    description = "AI coding agent for the terminal";
     homepage = "https://github.com/opencode-ai/opencode";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ siraben ];

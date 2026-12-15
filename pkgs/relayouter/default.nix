@@ -37,7 +37,7 @@ stdenv.mkDerivation {
 
   meta = {
     mainProgram = "relayouter";
-    description = "Non-blocking static file server written in x86 assembly";
+    description = "Minimal multi-process HTTP server written in assembly";
     homepage = "https://github.com/peachey2k2/relayouter";
     license = lib.licenses.mit;
     platforms = [ "x86_64-linux" ];

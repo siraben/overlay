@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   meta = {
-    description = "Haskell implementation based on combinators";
+    description = "Haskell implemented with combinators";
     mainProgram = "mhs";
     homepage = "https://github.com/augustss/MicroHs";
     license = lib.licenses.asl20;

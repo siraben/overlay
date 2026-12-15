@@ -49,7 +49,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   '';
 
   meta = {
-    description = "Tools for bootstrapping a C compiler from a minimal seed";
+    description = "POSIX port of the stage0 bootstrap tools";
     homepage = "https://github.com/oriansj/stage0-posix";
     license = lib.licenses.gpl3Plus;
     maintainers = with lib.maintainers; [ siraben ];

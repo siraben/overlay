@@ -52,7 +52,7 @@ python3Packages.buildPythonPackage rec {
   ];
 
   meta = {
-    description = "Media player for raw binary data";
+    description = "Raw data media player";
     homepage = "https://github.com/nimaid/binary-waterfall";
     license = lib.licenses.gpl3Only;
     maintainers = [ ];

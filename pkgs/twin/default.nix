@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   meta = {
-    description = "Text-based windowing environment with mouse support and network clients";
+    description = "Terminal emulator and multiplexer with mouse support, overlapping windows and networked clients";
     homepage = "https://github.com/cosmos72/twin";
     license = with lib.licenses; [
       gpl2Plus

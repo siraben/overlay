@@ -39,7 +39,7 @@ stdenv.mkDerivation {
   '';
 
   meta = {
-    description = "Christmas tree demo for a 16-bit boot sector";
+    description = "Christmas tree demo for bare PC hardware written in 16-bit assembly";
     homepage = "https://github.com/cfallin/treeos";
     license = lib.licenses.gpl3Plus;
     maintainers = with lib.maintainers; [ siraben ];

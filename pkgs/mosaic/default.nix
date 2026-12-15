@@ -22,7 +22,7 @@ rustPlatform.buildRustPackage rec {
   cargoHash = "sha256-j07zSblqY+qHHBccDfbw5raWGemXx/YnT7ss1BkDz24=";
 
   meta = {
-    description = "Create photo mosaics from a directory of images";
+    description = "Tile images from a folder to resemble a target image";
     mainProgram = "mosaic";
     homepage = "https://github.com/ahhhh6980/mosaic";
     license = lib.licenses.gpl3Plus;

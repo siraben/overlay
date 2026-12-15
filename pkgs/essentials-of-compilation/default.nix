@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   meta = {
-    description = "Book on compiling Racket and Python to x86-64 assembly";
+    description = "Book about compiling Racket and Python to x86-64 assembly";
     homepage = "https://github.com/IUCompilerCourse/essentials-of-compilation";
     maintainers = with lib.maintainers; [ siraben ];
     # The copyright page specifies CC-BY-NC-ND without a license version.

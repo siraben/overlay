@@ -27,7 +27,7 @@ rustPlatform.buildRustPackage {
   ZEE_DISABLE_GRAMMAR_BUILD = "1";
 
   meta = {
-    description = "Terminal text editor written in Rust";
+    description = "Text editor for the terminal written in Rust";
     homepage = "https://github.com/mcobzarenco/zee";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ siraben ];

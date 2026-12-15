@@ -73,7 +73,7 @@ stdenv.mkDerivation {
   '';
 
   meta = {
-    description = "Unix port of the ABC programming language";
+    description = "Unix port of the original ABC language, Python's predecessor";
     homepage = "https://github.com/gvanrossum/abc-unix";
     license = lib.licenses.unfree;
     maintainers = [ lib.maintainers.siraben ];
