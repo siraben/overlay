@@ -51,7 +51,17 @@ stdenv.mkDerivation (finalAttrs: {
     libpng
   ];
 
-  makeFlags = [ "linux" ];
+  # Makefile.linux invokes pkg-config by name.
+  preBuild = lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
+    ln -s "$(command -v "$PKG_CONFIG")" "$TMPDIR/pkg-config"
+    export PATH="$TMPDIR:$PATH"
+  '';
+
+  makeFlags = [
+    "linux"
+    "CC=${stdenv.cc.targetPrefix}cc"
+    "AR=${stdenv.cc.targetPrefix}ar"
+  ];
 
   # Add extra linker flags on Darwin
   NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-liconv -framework CoreFoundation";
