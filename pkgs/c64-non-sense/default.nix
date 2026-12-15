@@ -1,12 +1,13 @@
 {
   lib,
-  stdenv,
+  stdenvNoCC,
   fetchFromGitHub,
   cc65,
   vice,
+  which,
 }:
 
-stdenv.mkDerivation {
+stdenvNoCC.mkDerivation {
   pname = "c64-non-sense";
   version = "0-unstable-2025-12-15";
 
@@ -17,16 +18,12 @@ stdenv.mkDerivation {
     hash = "sha256-5Jp/rj7Gy3pnl8Q2zN+eQVpNCDy1orUpAK04OraIbVU=";
   };
 
-  nativeBuildInputs = [
+  nativeBuildInputs = [ which ];
+
+  # The tools target the C64, independently of the Nix host platform.
+  depsBuildBuild = [
     cc65
     vice
-  ];
-
-  makeFlags = [
-    "CC=${cc65}/bin/cc65"
-    "AS=${cc65}/bin/ca65"
-    "LD=${cc65}/bin/cl65"
-    "D64PACK=${vice}/bin/c1541"
   ];
 
   installPhase = ''
