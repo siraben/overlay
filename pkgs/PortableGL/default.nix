@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
   makeFlags = [ "config=release" ];
 
   preBuild = ''
-    makeFlags+=("CPPFLAGS=$(pkg-config --cflags sdl2)")
+    makeFlags+=("CPPFLAGS=$($PKG_CONFIG --cflags sdl2)")
   '';
 
   installPhase = ''
