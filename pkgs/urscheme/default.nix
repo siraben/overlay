@@ -7,13 +7,13 @@
   pkgsi686Linux,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "urscheme";
   version = "3";
 
   src = fetchurl {
-    url = "https://www.canonical.org/~kragen/sw/urscheme/urscheme-${version}.tar.gz";
-    sha256 = "sha256-GWrVdlhOpJ0Ix9ojovv/rMH3OtvzvwoqcIRzVrL82R0=";
+    url = "https://www.canonical.org/~kragen/sw/urscheme/urscheme-${finalAttrs.version}.tar.gz";
+    hash = "sha256-GWrVdlhOpJ0Ix9ojovv/rMH3OtvzvwoqcIRzVrL82R0=";
   };
 
   postPatch = ''
@@ -58,7 +58,7 @@ stdenv.mkDerivation rec {
   '';
 
   meta = {
-    description = "A Scheme compiler that generates x86 assembly";
+    description = "Scheme compiler that generates x86 assembly";
     homepage = "https://www.canonical.org/~kragen/sw/urscheme/";
     license = lib.licenses.gpl3Plus;
     maintainers = with lib.maintainers; [ siraben ];
@@ -68,4 +68,4 @@ stdenv.mkDerivation rec {
     ];
     mainProgram = "urscheme-compiler";
   };
-}
+})

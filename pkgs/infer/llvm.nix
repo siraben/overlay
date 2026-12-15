@@ -98,6 +98,7 @@ stdenv.mkDerivation {
     description = "Patched LLVM/clang 18.1.3 used by facebook/infer's clang frontend";
     homepage = "https://llvm.org/";
     license = lib.licenses.ncsa;
+    maintainers = [ lib.maintainers.siraben ];
     platforms = lib.platforms.unix;
   };
 }

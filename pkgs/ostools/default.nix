@@ -4,13 +4,13 @@
   fetchzip,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation {
   pname = "ostools";
-  version = "unstable-2004-09-02";
+  version = "0-unstable-2004-09-02";
 
   src = fetchzip {
     url = "https://www.ticalc.org/pub/unix/ostools.zip";
-    sha256 = "1jrwm1x68zg0bawgxdgw0gfyjyj36f7l56xx98wm3djg0n8xlv96";
+    hash = "sha256-Jm3akQVPtlE5Sr2bQo8zQ3rp3QP8tf64WuB9ZHqoPMs=";
   };
 
   buildPhase = ''
@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
   '';
 
   meta = {
-    description = "Useful programs for creating apps and OSes for the TI 83+/84+/73";
+    description = "Tools for creating applications and operating systems for TI graphing calculators";
     longDescription = ''
       Three programs that are useful for creating both Apps and OSes
       for the TI 83+/84+/73: multihex, a program to add page headers

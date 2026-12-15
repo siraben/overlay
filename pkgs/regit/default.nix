@@ -5,9 +5,9 @@
   fetchFromGitHub,
 }:
 
-buildGoModule rec {
+buildGoModule {
   pname = "regit";
-  version = "unstable-2021-08-27";
+  version = "0-unstable-2021-08-27";
 
   src = fetchFromGitHub {
     owner = "WithGJR";
@@ -22,7 +22,7 @@ buildGoModule rec {
 
   meta = {
     mainProgram = "regit-go";
-    description = "A Tiny Git-compatible Git Implementation";
+    description = "Small Git implementation in Go";
     homepage = "https://github.com/WithGJR/regit-go";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ siraben ];

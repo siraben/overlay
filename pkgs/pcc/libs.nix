@@ -30,6 +30,7 @@ stdenv.mkDerivation {
       bsd3
       isc
     ];
+    maintainers = [ lib.maintainers.siraben ];
     platforms = [
       "aarch64-linux"
       "armv5tel-linux"

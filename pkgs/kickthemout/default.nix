@@ -10,13 +10,13 @@
 
 buildPythonApplication rec {
   pname = "kickthemout";
-  version = "unstable-2019-11-27";
+  version = "0-unstable-2019-11-27";
 
   src = fetchFromGitHub {
     owner = "k4m4";
     repo = pname;
     rev = "861aea2102369b2e8c5d86db39d6a5a4d130d02f";
-    sha256 = "1i5a6cpbpwg0dfjf8a79nimrw3sr1cy3css9lqbri2k8xvbz73mc";
+    hash = "sha256-rI7z1+5oipgXpklrNjwLWQ+ea7TpKOSka+Dxuy4zqsQ=";
   };
 
   pyproject = false;

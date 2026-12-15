@@ -42,12 +42,12 @@
   gmime3,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "gambas3";
   version = "3.22.2";
 
   src = fetchurl {
-    url = "https://gitlab.com/gambas/gambas/-/archive/${version}/gambas-${version}.tar.bz2";
+    url = "https://gitlab.com/gambas/gambas/-/archive/${finalAttrs.version}/gambas-${finalAttrs.version}.tar.bz2";
     hash = "sha256-+l17XdBFynu/3Zozil/UDn8At7WLAyQqvtaq9R9yJQA=";
   };
 
@@ -148,8 +148,8 @@ stdenv.mkDerivation rec {
     '';
     homepage = "https://gambas.sourceforge.net/";
     license = lib.licenses.gpl2Plus;
-    maintainers = with lib.maintainers; [ ];
+    maintainers = [ lib.maintainers.siraben ];
     platforms = lib.platforms.linux;
     mainProgram = "gambas3";
   };
-}
+})

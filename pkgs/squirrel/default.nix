@@ -24,7 +24,7 @@ stdenv.mkDerivation {
   ];
 
   meta = {
-    description = "A light-weight scripting language";
+    description = "Lightweight scripting language";
     longDescription = ''
       Squirrel is a high level imperative, object-oriented programming language,
       designed to be a light-weight scripting language that fits in the size,
@@ -33,7 +33,7 @@ stdenv.mkDerivation {
     homepage = "http://squirrel-lang.org/";
     license = lib.licenses.mit;
     mainProgram = "sq";
-    maintainers = with lib.maintainers; [ ];
+    maintainers = [ lib.maintainers.siraben ];
     platforms = lib.platforms.all;
   };
 }

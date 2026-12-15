@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation {
   pname = "treeos";
-  version = "unstable-2019-12-25";
+  version = "0-unstable-2025-12-24";
 
   src = fetchFromGitHub {
     owner = "cfallin";
     repo = "treeos";
     rev = "eed652cff0286b5ad3ec66724927e606d35a5694";
-    sha256 = "0sn16wf5d1fcmlfqj3bb7l09lsjbxxmc6kxazhgj2rla2i8299ah";
+    hash = "sha256-UKUkUBSKZiEf/KpPw2rvS2qaAD1rDYkdrcyFVhw3wWo=";
   };
 
   nativeBuildInputs = [
@@ -24,18 +24,22 @@ stdenv.mkDerivation {
   ];
 
   buildPhase = ''
+    runHook preBuild
     make floppy.img
+    runHook postBuild
   '';
 
   installPhase = ''
+    runHook preInstall
     mkdir -p $out/share/treeos $out/bin
     cp floppy.img $out/share/treeos/
     makeWrapper ${qemu}/bin/qemu-system-x86_64 $out/bin/treeos \
       --add-flags "-fda $out/share/treeos/floppy.img -snapshot"
+    runHook postInstall
   '';
 
   meta = {
-    description = "A 16-bit bootsector Christmas tree demo";
+    description = "Christmas tree demo for bare PC hardware written in 16-bit assembly";
     homepage = "https://github.com/cfallin/treeos";
     license = lib.licenses.gpl3Plus;
     maintainers = with lib.maintainers; [ siraben ];

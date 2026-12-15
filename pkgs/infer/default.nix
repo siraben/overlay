@@ -64,7 +64,7 @@ let
       } inferOpamExport).overrideScope
         (
           # Preserve Nix's ocamlfind paths for javalib and sawja.
-          final: prev: {
+          _final: prev: {
             # OCaml 4.14.0's runtime relies on pre-C23 empty-parameter-list
             # function pointer semantics. Newer GCC defaults reject those calls.
             ocaml-base-compiler = prev.ocaml-base-compiler.overrideAttrs (old: {

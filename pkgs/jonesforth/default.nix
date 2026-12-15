@@ -5,13 +5,14 @@
   gcc,
 }:
 
-stdenv.mkDerivation rec {
-  name = "jonesforth";
+stdenv.mkDerivation {
+  pname = "jonesforth";
+  version = "0-unstable-2019-01-30";
   src = fetchFromGitHub {
     owner = "nornagon";
-    repo = name;
+    repo = "jonesforth";
     rev = "4f853252f715132e7716cbd44e5306cefb6a6fec";
-    sha256 = "1ns2s1dpxpqi3gqfz2km7dzpnp2xh5din7p3dvbp9p244camr534";
+    hash = "sha256-ZJRcFSNE3HTXbuMeG1uBXVx7fzt1iu/wGxHfflvQQts=";
   };
 
   nativeBuildInputs = [ gcc ];
@@ -26,7 +27,7 @@ stdenv.mkDerivation rec {
   '';
 
   meta = {
-    description = "Mirror of Richard WM Jones's excellent literate x86 assembly implementation of Forth";
+    description = "Literate Forth implementation in x86 assembly";
     homepage = "https://github.com/nornagon/jonesforth";
     maintainers = with lib.maintainers; [ siraben ];
     license = lib.licenses.publicDomain;

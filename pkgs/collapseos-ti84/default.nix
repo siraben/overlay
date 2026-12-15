@@ -10,7 +10,7 @@
   util-linux,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "collapseos-ti84";
   version = "0-unstable-2024-08-21";
 
@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
     runHook preBuild
 
     # Extract Dusk OS which is needed for bootstrapping
-    tar zxf ${dusk}
+    tar zxf ${finalAttrs.dusk}
     export DUSKDIR="$PWD/duskos-v9"
     patchShebangs --build "$DUSKDIR"/{inlinefs,embedh}.sh
 
@@ -90,10 +90,11 @@ stdenv.mkDerivation rec {
   '';
 
   meta = {
-    description = "Collapse OS port for the TI-84+ calculator";
+    description = "Port of Collapse OS to the TI-84+ calculator";
     homepage = "https://git.sr.ht/~vdupras/collapseos-ti84";
     license = lib.licenses.gpl3;
+    maintainers = [ lib.maintainers.siraben ];
     mainProgram = "collapseos-ti84";
     platforms = lib.platforms.linux;
   };
-}
+})

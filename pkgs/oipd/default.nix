@@ -87,7 +87,7 @@ python3Packages.buildPythonPackage rec {
   pythonImportsCheck = [ "oipd" ];
 
   meta = {
-    description = "Computes the market's expectations about the probable future prices of an asset, based on information contained in options data";
+    description = "Compute the probabilities of an asset's future prices implied by the options market";
     homepage = "https://github.com/Open-Lemma/options-implied-probability";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ siraben ];

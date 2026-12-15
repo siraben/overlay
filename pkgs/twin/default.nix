@@ -8,14 +8,14 @@
   ncurses,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "twin";
   version = "1.0.0";
 
   src = fetchFromGitHub {
     owner = "cosmos72";
     repo = "twin";
-    rev = "v${version}";
+    rev = "v${finalAttrs.version}";
     hash = "sha256-k8pYGNfIfVf+oQbivYTkiQtJzeXX0ftrArVV8SEOAH0=";
   };
 
@@ -33,13 +33,14 @@ stdenv.mkDerivation rec {
   '';
 
   meta = {
-    description = "Text-based windowing environment with mouse support, window manager, terminal emulator, networked clients and the ability to attach/detach mode displays on-the-fly";
+    description = "Terminal emulator and multiplexer with mouse support, overlapping windows and networked clients";
     homepage = "https://github.com/cosmos72/twin";
     license = with lib.licenses; [
       gpl2Plus
       lgpl2Plus
     ];
     maintainers = with lib.maintainers; [ siraben ];
+    mainProgram = "twin";
     platforms = lib.platforms.linux;
   };
-}
+})

@@ -14,9 +14,9 @@ let
     "DESTMAN=${placeholder "out"}/share/man/man1"
   ];
 in
-stdenv.mkDerivation rec {
+stdenv.mkDerivation {
   pname = "abc";
-  version = "unstable-2025-11-28";
+  version = "0-unstable-2025-11-29";
 
   src = fetchFromGitHub {
     owner = "gvanrossum";
@@ -73,7 +73,7 @@ stdenv.mkDerivation rec {
   '';
 
   meta = {
-    description = "The original ABC programming language (Unix port)";
+    description = "Unix port of the original ABC language, Python's predecessor";
     homepage = "https://github.com/gvanrossum/abc-unix";
     license = lib.licenses.unfree;
     maintainers = [ lib.maintainers.siraben ];

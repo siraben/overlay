@@ -4,9 +4,9 @@
   fetchFromGitHub,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation {
   pname = "simple.vm";
-  version = "unstable-2022-07-02";
+  version = "0-unstable-2022-07-02";
 
   src = fetchFromGitHub {
     owner = "skx";
@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
 
   meta = {
     mainProgram = "simple-vm";
-    description = "Simple virtual machine which interprets bytecode";
+    description = "Simple virtual machine that interprets bytecode";
     homepage = "https://github.com/skx/simple.vm";
 
     license = lib.licenses.gpl2Plus;

@@ -6,9 +6,9 @@
   gnumake,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation {
   pname = "relayouter";
-  version = "unstable-2025-08-01";
+  version = "0-unstable-2025-08-01";
 
   src = fetchFromGitHub {
     owner = "peachey2k2";
@@ -37,10 +37,10 @@ stdenv.mkDerivation rec {
 
   meta = {
     mainProgram = "relayouter";
-    description = "High-performance non-blocking static file serving web server written in x86 assembly";
+    description = "Minimal multi-process HTTP server written in assembly";
     homepage = "https://github.com/peachey2k2/relayouter";
     license = lib.licenses.mit;
     platforms = [ "x86_64-linux" ];
-    maintainers = with lib.maintainers; [ ];
+    maintainers = [ lib.maintainers.siraben ];
   };
 }

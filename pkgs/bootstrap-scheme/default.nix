@@ -6,37 +6,43 @@
   withGmp ? true,
 }:
 
-stdenv.mkDerivation rec {
-  name = "bootstrap-scheme";
+stdenv.mkDerivation {
+  pname = "bootstrap-scheme";
+  version = if withGmp then "0-unstable-2018-02-27" else "0-unstable-2010-01-25";
   src =
     if withGmp then
       fetchFromGitHub {
         owner = "siraben";
-        repo = name;
+        repo = "bootstrap-scheme";
         rev = "994e41ca773c14558c69ae2c4c9967d9d7895b6d";
-        sha256 = "0b4a3j1m5f8620hz8nhw6my36y4r8cr9i120k4awqxhhm8az7kh8";
+        hash = "sha256-CM7zFaoQdswVmUCEmDJDmXgzfDUcWvQhEAa5UoMciiw=";
       }
     else
       fetchFromGitHub {
         owner = "petermichaux";
-        repo = name;
+        repo = "bootstrap-scheme";
         rev = "eaa98de2c96635eaed06ec73b20c96826e360f10";
-        sha256 = "0h51kl2cnkmlz6mhlhsfrkhc47m1izwy80z6rf1b1gdghm0dl3r0";
+        hash = "sha256-IA/aQIWvvbCCy+YD5PmPoR7C4MxOQwqr+bROywSdoUA=";
       };
   buildInputs = lib.optional withGmp gmp;
 
   buildPhase = ''
+    runHook preBuild
     ${stdenv.cc.targetPrefix}cc -Wall -ansi -O2 ${lib.optionalString withGmp "-lgmp"} -o scheme scheme.c
+    runHook postBuild
   '';
 
   installPhase = ''
+    runHook preInstall
     install -Dm755 scheme -t $out/bin
+    runHook postInstall
   '';
 
   meta = {
-    description = "A quick and very dirty Scheme interpreter";
+    description = "Minimal Scheme interpreter in C";
     homepage = "https://github.com/petermichaux/bootstrap-scheme";
     license = lib.licenses.agpl3Plus;
+    maintainers = [ lib.maintainers.siraben ];
     platforms = lib.platforms.all;
     mainProgram = "scheme";
   };

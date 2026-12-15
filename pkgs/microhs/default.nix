@@ -5,14 +5,14 @@
   makeWrapper,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "microhs";
   version = "0.17.0.0";
 
   src = fetchFromGitHub {
     owner = "augustss";
     repo = "MicroHs";
-    tag = "v${version}";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-b5cmdXiNM/FczC+n/s4wytqrP7igMO5XAh0kNkcpQJ8=";
   };
 
@@ -32,11 +32,11 @@ stdenv.mkDerivation rec {
   '';
 
   meta = {
-    description = "A small Haskell implementation using combinators";
+    description = "Haskell implemented with combinators";
     mainProgram = "mhs";
     homepage = "https://github.com/augustss/MicroHs";
     license = lib.licenses.asl20;
-    maintainers = with lib.maintainers; [ ];
+    maintainers = [ lib.maintainers.siraben ];
     platforms = lib.platforms.all;
   };
-}
+})

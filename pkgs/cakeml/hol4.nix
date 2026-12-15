@@ -18,14 +18,14 @@
 # (cakeml) recreate that path before invoking Holmake.
 # `dontCheckForBrokenSymlinks` lets the resulting `$out/src` ship
 # with absolute symlinks pointing into /build/hol.
-stdenv.mkDerivation (finalAttrs: {
+stdenv.mkDerivation {
   pname = "hol4-cakeml";
-  version = "8bfa052cbaee2a4e8e0128a0025dd1e5abe9fe21";
+  version = "0-unstable-2026-04-28";
 
   src = fetchFromGitHub {
     owner = "HOL-Theorem-Prover";
     repo = "HOL";
-    rev = finalAttrs.version;
+    rev = "8bfa052cbaee2a4e8e0128a0025dd1e5abe9fe21";
     hash = "sha256-eFaCpIZcKc26DPQypF0a6y+bM1PWHiQc4yndcaLLB+M=";
   };
 
@@ -78,6 +78,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.bsd3;
     # This shared build tree requires the Linux sandbox's /build layout.
     platforms = lib.platforms.linux;
-    maintainers = with lib.maintainers; [ ];
+    maintainers = [ lib.maintainers.siraben ];
   };
-})
+}

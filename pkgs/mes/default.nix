@@ -18,12 +18,12 @@ let
     hash = "sha256-CkfQbiRaCNFw4smhHB28GXtioRIL2dXbEkecvCF43Bg=";
   };
 in
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "mes";
   version = "0.28";
 
   src = fetchurl {
-    url = "mirror://gnu/mes/${pname}-${version}.tar.gz";
+    url = "mirror://gnu/mes/${finalAttrs.pname}-${finalAttrs.version}.tar.gz";
     hash = "sha256-ItkuC3bUE9rNLqptuGQJOSbxETiapRWkR1VdSi/weEI=";
   };
 
@@ -73,4 +73,4 @@ stdenv.mkDerivation rec {
       "riscv64-linux"
     ];
   };
-}
+})

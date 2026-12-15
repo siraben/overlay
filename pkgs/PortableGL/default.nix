@@ -8,14 +8,14 @@
   libx11,
 }:
 
-stdenv.mkDerivation rec {
-  pname = "PortableGL";
+stdenv.mkDerivation (finalAttrs: {
+  pname = "portablegl";
   version = "0.100.0";
 
   src = fetchFromGitHub {
     owner = "rswinkle";
     repo = "PortableGL";
-    tag = version;
+    tag = finalAttrs.version;
     hash = "sha256-OOqQFIXHiGfNK/CwK7qkGY6NRyhUbQ8hw5aVuLksXdM=";
   };
 
@@ -58,7 +58,7 @@ stdenv.mkDerivation rec {
   '';
 
   meta = {
-    description = "An implementation of OpenGL 3.x-ish in clean C";
+    description = "Implementation of a subset of OpenGL 3.x in C";
     homepage = "https://github.com/rswinkle/PortableGL";
     license = with lib.licenses; [
       mit
@@ -67,4 +67,4 @@ stdenv.mkDerivation rec {
     maintainers = with lib.maintainers; [ siraben ];
     platforms = lib.platforms.all;
   };
-}
+})

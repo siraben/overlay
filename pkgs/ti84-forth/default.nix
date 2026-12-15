@@ -31,7 +31,9 @@ let
     hardeningDisable = [ "fortify" ];
 
     installPhase = ''
+      runHook preInstall
       install -Dm755 spasm -t $out/bin
+      runHook postInstall
     '';
   };
 in
@@ -49,16 +51,20 @@ stdenv.mkDerivation {
   nativeBuildInputs = [ spasm-ng ];
 
   buildPhase = ''
+    runHook preBuild
     spasm forth.asm forth.8xp
+    runHook postBuild
   '';
 
   installPhase = ''
+    runHook preInstall
     mkdir -p $out/bin
     cp forth.8xp $out/bin/
+    runHook postInstall
   '';
 
   meta = {
-    description = "A Forth implementation for the TI-84+ calculator";
+    description = "Forth implementation for the TI-84+ calculator";
     homepage = "https://github.com/siraben/ti84-forth";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ siraben ];

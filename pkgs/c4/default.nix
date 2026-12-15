@@ -5,13 +5,14 @@
   fetchpatch,
 }:
 
-stdenv.mkDerivation rec {
-  name = "c4";
+stdenv.mkDerivation {
+  pname = "c4";
+  version = "0-unstable-2017-08-21";
   src = fetchFromGitHub {
     owner = "rswier";
-    repo = name;
+    repo = "c4";
     rev = "3f098f3ea825f7865a2fbffd770df4ab72978622";
-    sha256 = "sha256-34fYlKf10fkvTWBKjbgxwOzEQ/4b13PSa4LjNDjXZ/8=";
+    hash = "sha256-34fYlKf10fkvTWBKjbgxwOzEQ/4b13PSa4LjNDjXZ/8=";
   };
 
   # Upstream's 64-bit support prevents pointer truncation on native builds.
@@ -28,11 +29,15 @@ stdenv.mkDerivation rec {
   ];
 
   buildPhase = ''
+    runHook preBuild
     ${stdenv.cc.targetPrefix}cc -O2 -o c4 c4.c
+    runHook postBuild
   '';
 
   installPhase = ''
+    runHook preInstall
     install -Dm755 c4 -t $out/bin
+    runHook postInstall
   '';
 
   meta = {

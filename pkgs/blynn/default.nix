@@ -38,7 +38,7 @@ stdenv.mkDerivation {
   '';
 
   meta = {
-    description = "The adventures of a Haskell compiler";
+    description = "Compiler for a subset of Haskell";
     homepage = "https://github.com/blynn/compiler";
     license = lib.licenses.gpl3Plus;
     maintainers = [ lib.maintainers.siraben ];

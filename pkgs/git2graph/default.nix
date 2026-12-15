@@ -8,7 +8,7 @@
 
 buildGoModule rec {
   pname = "git2graph";
-  version = "unstable-2024-11-02";
+  version = "0-unstable-2024-11-02";
 
   src = fetchFromGitHub {
     owner = "alaingilbert";
@@ -31,7 +31,7 @@ buildGoModule rec {
   ];
 
   meta = {
-    description = "A tool to generate a graph of commits and branches from a git repository";
+    description = "Generate a Git graph from linear Git history";
     homepage = "https://github.com/alaingilbert/git2graph";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ siraben ];

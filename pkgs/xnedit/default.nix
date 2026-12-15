@@ -18,14 +18,14 @@
   cctools,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "xnedit";
   version = "1.6.3";
 
   src = fetchFromGitHub {
     owner = "unixwork";
     repo = "xnedit";
-    rev = "v${version}";
+    rev = "v${finalAttrs.version}";
     hash = "sha256-vmI26l23M5pxQO7Gl9dQhy+/rNCMezerm9EN+oEO0lk=";
   };
 
@@ -67,11 +67,11 @@ stdenv.mkDerivation rec {
   '';
 
   meta = {
-    description = "Multi-purpose text editor for the X Window System";
+    description = "X11 text editor based on NEdit with Unicode support and antialiased text rendering";
     homepage = "https://github.com/unixwork/xnedit";
     license = lib.licenses.gpl2Plus;
-    maintainers = with lib.maintainers; [ ];
+    maintainers = [ lib.maintainers.siraben ];
     platforms = lib.platforms.linux;
     mainProgram = "xnedit";
   };
-}
+})
