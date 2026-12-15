@@ -16,6 +16,12 @@ stdenv.mkDerivation {
 
   enableParallelBuilding = true;
 
+  # The Makefile calls strip directly instead of using $(STRIP).
+  preBuild = lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
+    ln -s "$(command -v "$STRIP")" "$TMPDIR/strip"
+    export PATH="$TMPDIR:$PATH"
+  '';
+
   makeFlags = [
     "-C"
     "src"
