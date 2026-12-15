@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  buildPackages,
   fetchgit,
   fetchurl,
   ncurses,
@@ -25,6 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "1d0cf3d1e602fe2f3dc05b1b856fd8b01fc8fe93";
     hash = "sha256-asNPvBKQJVUXNGzViCNd5ttM6KY91r0wPdoxYJ8Bf2U=";
   };
+  depsBuildBuild = [ buildPackages.stdenv.cc ];
   nativeBuildInputs = [
     util-linux
     pkg-config
@@ -42,12 +44,13 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildPhase = ''
     runHook preBuild
-    # First build DuskOS's dusk interpreter
-    make -C duskos-v11 dusk
-    # Then build collapseos artifacts
-    make blkpack
-    make cos.blk
-    make 6502.img
+    # The image build runs both tools, including Dusk's own blkpack.
+    make CC="$CC_FOR_BUILD" 6502.img
+    ${lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
+      # Install host binaries, keeping the generated image and embedded data.
+      rm blkpack duskos-v11/dusk
+      make CC="$CC" blkpack duskos-v11/dusk
+    ''}
     runHook postBuild
   '';
 
