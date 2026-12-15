@@ -27,6 +27,12 @@ stdenv.mkDerivation {
 
   env.NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
 
+  # Both Makefiles invoke ar by name instead of using $(AR).
+  preBuild = lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
+    ln -s "$(command -v "$AR")" "$TMPDIR/ar"
+    export PATH="$TMPDIR:$PATH"
+  '';
+
   makeFlags = [
     "CC=${stdenv.cc.targetPrefix}cc"
     "release"
