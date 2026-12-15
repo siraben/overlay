@@ -1,43 +1,11 @@
 {
   lib,
-  stdenv,
+  stdenvNoCC,
   fetchFromGitHub,
-  gmp,
-  openssl,
-  zlib,
+  spasm-ng,
 }:
 
-let
-  spasm-ng = stdenv.mkDerivation {
-    pname = "spasm-ng";
-    version = "0-unstable-2022-07-03";
-
-    src = fetchFromGitHub {
-      owner = "alberthdev";
-      repo = "spasm-ng";
-      rev = "5f0786d38f064835be674d4b7df42969967bb73c";
-      hash = "sha256-j7Z3oI+J0wZF4EG5OMMjuDe2o69KKGuJvfyHNPTLrXM=";
-    };
-
-    buildInputs = [
-      gmp
-      openssl
-      zlib
-    ];
-
-    env.NIX_CFLAGS_COMPILE = "-std=c++14";
-    makeFlags = [ "CC=${stdenv.cc.targetPrefix}c++" ];
-    enableParallelBuilding = true;
-    hardeningDisable = [ "fortify" ];
-
-    installPhase = ''
-      runHook preInstall
-      install -Dm755 spasm -t $out/bin
-      runHook postInstall
-    '';
-  };
-in
-stdenv.mkDerivation {
+stdenvNoCC.mkDerivation {
   pname = "ti84-forth";
   version = "1.2";
 

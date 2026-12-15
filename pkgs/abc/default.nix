@@ -1,12 +1,14 @@
 {
   lib,
   stdenv,
+  buildPackages,
   fetchFromGitHub,
   ncurses,
 }:
 
 let
   makeFlags = [
+    "CC=${stdenv.cc.targetPrefix}cc"
     "TERMLIB=-lncurses"
     "DESTALL=${placeholder "out"}/share/abc"
     "DESTLIB=${placeholder "out"}/share/abc"
@@ -58,6 +60,12 @@ stdenv.mkDerivation {
   ];
 
   hardeningDisable = [ "fortify" ];
+
+  # mkmach probes the host ABI, so it must run as a host binary.
+  preBuild = lib.optionalString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+    $CC -Iunix mkmach.c -o mkmach
+    ${stdenv.hostPlatform.emulator buildPackages} ./mkmach > unix/mach.h
+  '';
 
   buildPhase = ''
     runHook preBuild

@@ -1,6 +1,8 @@
 {
   lib,
   stdenv,
+  buildPackages,
+  targetPackages,
   fetchFromGitHub,
   makeWrapper,
 }:
@@ -20,15 +22,30 @@ stdenv.mkDerivation (finalAttrs: {
 
   makeFlags = [ "PREFIX=$(out)" ];
 
-  installPhase = ''
-    runHook preInstall
-    make oldminstall MCABAL=$out
-    runHook postInstall
-  '';
+  # Upstream's oldminstall runs both the ABI probe and the new compiler.
+  installPhase =
+    let
+      emulator = stdenv.hostPlatform.emulator buildPackages;
+    in
+    ''
+      runHook preInstall
+      $CC Tools/machdep.c -o machdep
+      ${emulator} ./machdep > src/runtime/MachDeps.h
+
+      pkgDir="$out/mhs-$version"
+      # MicroHs.Compile looks up the case-sensitive package name.
+      dataDir="$pkgDir/packages/MicroHs-$version/data"
+      mkdir -p "$out/bin" "$dataDir/src"
+      cp bin/{mhs,cpphs,mcabal} "$out/bin/"
+      cp mhs.conf "$dataDir/"
+      cp -r src/runtime "$dataDir/src/"
+      ${emulator} bin/mhs -Q generated/base.pkg "$pkgDir"
+      runHook postInstall
+    '';
 
   postFixup = ''
     wrapProgram $out/bin/mhs \
-      --prefix PATH : "$out/bin:${lib.makeBinPath [ stdenv.cc ]}"
+      --prefix PATH : "$out/bin:${lib.makeBinPath [ targetPackages.stdenv.cc ]}"
   '';
 
   meta = {

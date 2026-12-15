@@ -2,7 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  boehmgc,
+  buildPackages,
   qemu,
   makeWrapper,
 }:
@@ -22,13 +22,14 @@ let
     hash = "sha256-KKyx6y+2XGkMGFi+84a++Q/F7cCUAB2b/aVpdEwSDJU=";
   };
 
-  toolchain = stdenv.mkDerivation {
+  # OP2 and the image tools run during the build, not under the QEMU wrappers.
+  toolchain = buildPackages.stdenv.mkDerivation {
     pname = "oberon-toolchain";
     version = "0-unstable-2026-11-02";
 
     dontUnpack = true;
 
-    buildInputs = [ boehmgc ];
+    buildInputs = [ buildPackages.boehmgc ];
 
     # The transpiled C99 code uses patterns that GCC 14+ rejects by default
     env.NIX_CFLAGS_COMPILE = toString [
